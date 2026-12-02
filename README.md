@@ -145,6 +145,9 @@ docs/               notes, decisions, changelog
 
 ## Working on it
 
+**This repo is managed by Claude.** Commit directly to `main`. No branches or
+pull requests are needed.
+
 Editing happens in a dedicated Claude project, one focused session at a time:
 
 1. Pick a layer, or one new layer, to work on.
