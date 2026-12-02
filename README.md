@@ -143,6 +143,34 @@ scripts/export.js   Node script: render to PNG at ×6
 docs/               notes, decisions, changelog
 ```
 
+## Running it
+
+The art is plain ES modules, so it needs a static server (browsers block
+modules from `file://`):
+
+```
+python3 -m http.server 8000     # then open http://localhost:8000
+node scripts/export.js          # out/operation-butterfly.png, 2550 × 3300 at 300 dpi
+node scripts/export.js 2        # out/operation-butterfly@2x.png, 850 × 1100
+```
+
+No dependencies and no build step. `out/` is ignored by git.
+
+### Writing a layer
+
+A layer is a module in `art/layers/` that default-exports
+`{ id, name, draw(d) }`, and is listed in `art/manifest.js`. `draw` gets a
+painter bound to that layer's own 425 × 550 buffer:
+
+- `P(x, y, c)`, `R(x, y, w, h, c)`, `Ci(cx, cy, r, c)`, `El(cx, cy, rx, ry, c)`,
+  `line(x0, y0, x1, y1, c)`, `S(x, y, rows, pal)` and `SS(...)` for sprites,
+  `fillRR(box, fn)`, `fillAll(fn)`, `inRR(...)`, plus `W` and `H`
+- `c` is a palette name (`'grass'`) or a hex string; falsy draws nothing
+
+Randomness comes from `hash(a, b, salt)` and `rng(seed)` in `art/lib/rng.js`.
+Positions come from `art/geometry.js`. Each layer renders separately, so the
+viewer can toggle and solo layers without redrawing them.
+
 ## Working on it
 
 **This repo is managed by Claude.** Commit directly to `main`. No branches or
@@ -159,10 +187,13 @@ Editing happens in a dedicated Claude project, one focused session at a time:
 ## Status
 
 - [x] Concept explored: several directions were tried, and the plan view was chosen
-- [ ] Settle the logical grid (425 × 550 proposed)
-- [ ] Scaffold: buffer, RNG, palette, geometry, manifest
-- [ ] Viewer and GitHub Pages
-- [ ] Layers 1–10
+- [x] Settle the logical grid: 425 × 550
+- [x] Scaffold: buffer, RNG, palette, geometry, manifest, Node export
+- [x] Bare viewer (show/hide, solo, zoom, export)
+- [ ] Turn on GitHub Pages
+- [ ] Viewer extras: pan, pixel grid, build-up scrubber, layer highlight
+- [x] Layers 1, 4–7 as first ports from the prototype (ground, moat, wall, farm grounds, fields)
+- [ ] Layers 2, 3, 8, 9, 10 (city blocks, city life, farm life, details, legend)
 - [ ] Export at 300 dpi and proof print
 - [ ] Send to the organizer by Dec 31, 2026
 

@@ -1,0 +1,9 @@
+{
+  "name": "operation-butterfly",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node scripts/export.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

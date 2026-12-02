@@ -1,0 +1,76 @@
+// The one palette. Layers refer to colors by name.
+// Values are taken from the concept prototype; rename or retune freely,
+// but add new colors here rather than as loose hex values in layers.
+
+export const palette = {
+  // Neutrals
+  white: '#F7F7F2',
+  offWhite: '#F4F4F0',
+  ink: '#1F2228',
+  street: '#3B3F45',
+  streetDash: '#C9B458',
+  asphalt: '#2B2F36',
+  asphaltLight: '#33383F',
+  concrete: '#8E949A',
+  laneMark: '#C9CED2',
+  laneYellow: '#E8C35A',
+
+  // Moat
+  water: '#2F5F8A',
+  water2: '#2A5680',
+  water3: '#356A96',
+  waterGlint: '#5A88B5',
+  waterShadow: '#1F3A55',
+
+  // Wall
+  stone: '#B8B2A6',
+  stone2: '#A9A398',
+  stone3: '#C4BEB2',
+  mortar: '#8E887C',
+
+  // Farm grounds
+  grass: '#6DBE5A',
+  grass2: '#64B552',
+  grass3: '#75C562',
+  dirt: '#C9A66B',
+  dirt2: '#C29E62',
+  dirt3: '#D1AE74',
+  treeDark: '#2E6B2E',
+  tree: '#3E9B3A',
+  treeLight: '#56A653',
+
+  // Logo fields (Source Allies logo colors, as used in the prototype)
+  pondCyan: '#18D4F0',
+  pondCyan2: '#2ADCF4',
+  pondCyan3: '#10CBEA',
+  pondCyanGlint: '#7FE8F8',
+  flowerBlue: '#1AA8E8',
+  flowerBlue2: '#3BC0F2',
+  flowerLeaf: '#2E7D3A',
+  flowerRowGap: '#245F2E',
+  pondDeep: '#1A86D8',
+  pondDeep2: '#2290E0',
+  pondDeep3: '#157ACC',
+  pondDeepGlint: '#5AA2E8',
+  teal: '#0CCFB0',
+  teal2: '#2EDDC0',
+  tilledSoil: '#6B4F33',
+  barnYard: '#BFAF92',
+  barnYard2: '#C7B89C',
+  barnRed: '#D8143A',
+  barnRedShade: '#A80F2E',
+  barnRidge: '#7A0E24',
+  lightGreen: '#7ED957',
+  lightGreenGap: '#5DB43E',
+  swoosh: '#1DB954',
+  swooshGap: '#168F42',
+  pasture: '#10C478',
+  pasture2: '#18CC80',
+  pasture3: '#0CB86E',
+  wheatGreen: '#3DBE4E',
+  wheatYellow: '#A3CC3A',
+  orchard: '#86BE36',
+  orchard2: '#7DB52F',
+  orchardDiag: '#22B35B',
+  orchardDiag2: '#1FA852',
+};
