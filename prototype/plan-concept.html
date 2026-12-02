@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operation Butterfly — plan-view concept prototype</title>
+<style>
+  body { margin: 0; background: #1F2228; display: grid; place-items: center; min-height: 100vh; }
+  canvas { width: 816px; height: 1056px; image-rendering: pixelated; display: block; }
+</style>
+</head>
+<body>
+<canvas id="page" width="408" height="528" role="img" aria-label="Plan-view concept: a walled farm shaped like the Source Allies logo, surrounded by a chaotic pixel-art city."></canvas>
+<script>
+// Concept prototype for the plan view (direction A).
+// One self-contained script: draws into a 408 x 528 logical pixel buffer, then
+// paints it to the canvas at 2x. This is a reference to mine for the layered
+// rebuild, not the production architecture. See ../README.md.
+(() => {
+    const hash = (a, b, s) => { let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(s | 0, 1013904223)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    const hp = (a, r) => a[Math.floor(r * a.length) % a.length];
+    const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const toHex = (a) => '#' + a.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    const MC = {};
+    const mix = (a, b, t) => { const key = a + b + t; if (MC[key]) return MC[key]; const A = hx(a), B = hx(b); return (MC[key] = toHex(A.map((v, i) => v + (B[i] - v) * t))); };
+    const sh = (h, k) => mix(h, '#000000', 1 - k);
+    let W = 408, H = 528, buf = new Array(W * H).fill(null);
+    const P = (x, y, c) => { x = Math.floor(x); y = Math.floor(y); if (c && x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = c; };
+    const R = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) P(x + i, y + j, c); };
+    const Ci = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) P(cx + x, cy + y, c); };
+    const El = (cx, cy, rx, ry, c) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx + 0.5) + (y * y) / (ry * ry + 0.5) <= 1) P(cx + x, cy + y, c); };
+    const S = (x, y, rows, pal) => { for (let j = 0; j < rows.length; j++) for (let i = 0; i < rows[j].length; i++) { const k = rows[j][i]; if (k !== '.' && pal[k]) P(x + i, y + j, pal[k]); } };
+    const SS = (x, y, rows, pal, s) => { for (let j = 0; j < rows.length; j++) for (let i = 0; i < rows[j].length; i++) { const k = rows[j][i]; if (k !== '.' && pal[k]) R(x + i * s, y + j * s, s, s, pal[k]); } };
+    const line = (x0, y0, x1, y1, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) P(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c); };
+    const inRR = (x, y, x0, y0, x1, y1, r) => {
+      if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+      const k = (cx, cy, rad) => { const a = x - cx, b = y - cy; return a * a + b * b <= (rad + 0.3) * (rad + 0.3); };
+      if (r[0] && x < x0 + r[0] && y < y0 + r[0]) return k(x0 + r[0], y0 + r[0], r[0]);
+      if (r[1] && x > x1 - r[1] && y < y0 + r[1]) return k(x1 - r[1], y0 + r[1], r[1]);
+      if (r[2] && x < x0 + r[2] && y > y1 - r[2]) return k(x0 + r[2], y1 - r[2], r[2]);
+      if (r[3] && x > x1 - r[3] && y > y1 - r[3]) return k(x1 - r[3], y1 - r[3], r[3]);
+      return true;
+    };
+    const emit = (b, w, h) => {
+      const paths = {};
+      for (let y = 0; y < h; y++) {
+        let x = 0;
+        while (x < w) {
+          const c = b[y * w + x];
+          if (!c) { x++; continue; }
+          let e = x + 1;
+          while (e < w && b[y * w + e] === c) e++;
+          paths[c] = (paths[c] || '') + 'M' + x + ' ' + y + 'h' + (e - x) + 'v1h' + (x - e) + 'z';
+          x = e;
+        }
+      }
+      return Object.keys(paths).map((c) => ({ c, d: paths[c] }));
+    };
+    const PERSON = ['.hhh.', '.sss.', '.sss.', 'cctcc', 'cctcc', 'scccs', '.ccc.', '.l.l.', '.l.l.', '.f.f.'];
+    const FARMER = ['HHHHH', '.sss.', '.sss.', 'ccccc', 'cbcbc', 'sbbbs', '.bbb.', '.b.b.', '.b.b.', '.f.f.'];
+    const ROBOT = ['..r..', '..d..', 'ddddd', 'dEdEd', 'ddddd', '.lll.', 'lLLLl', 'lLLLl', '.l.l.', '.d.d.'];
+    const SKINS = ['#F2C9A0', '#D8A27A', '#A8714A', '#8A5A3B'];
+    const HAIR = ['#2B1D14', '#5B3A22', '#C9A36B', '#1F2228', '#8E949A'];
+    const SUITS = ['#23395B', '#2B2F36', '#4B5157', '#1F2228', '#3A3F47'];
+    const SHIRTS = ['#5B7DB1', '#E6E6E6', '#9AA3AB', '#D9C49A', '#F07C5A', '#3E8A8C'];
+    const suit = (x, y, k) => { const angry = hash(k, 1, 77) < 0.45; S(x, y - 10, PERSON, { h: hp(HAIR, hash(k, 2, 77)), s: angry ? '#E0563B' : hp(SKINS, hash(k, 3, 77)), c: hp(SUITS, hash(k, 4, 77)), t: '#D0312D', l: '#1F2228', f: '#111111' }); if (angry && hash(k, 5, 77) < 0.5) { P(x + 1, y - 12, '#F4F4F0'); P(x + 3, y - 13, '#F4F4F0'); } };
+    const worker = (x, y, k) => { const c = hp(SHIRTS, hash(k, 4, 78)); S(x, y - 10, PERSON, { h: hp(HAIR, hash(k, 2, 78)), s: hp(SKINS, hash(k, 3, 78)), c: c, t: c, l: '#2B2F36', f: '#111111' }); };
+    const farmer = (x, y, k) => S(x, y - 10, FARMER, { H: '#E8C35A', s: hp(SKINS, hash(k, 3, 79)), c: hp(['#F7F7F2', '#D0312D', '#F2C230', '#9CC7DD'], hash(k, 4, 79)), b: '#2C5E9E', f: '#5B3A22' });
+    const robot = (x, y, k, s) => { s = s || 1; SS(x, y - 10 * s, ROBOT, { r: '#E8343A', d: '#8E949A', l: '#B7BDC2', L: '#D5D9DC', E: hash(k, 1, 80) < 0.6 ? '#E8343A' : '#3FE0E0' }, s); };
+    const genPlan = (cx, cy) => {
+      const BS = 42, ST = 7;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const mx = x % BS, my = y % BS; P(x, y, ((mx === 3 && y % 6 < 3) || (my === 3 && x % 6 < 3)) ? '#C9B458' : '#3B3F45'); }
+      const head = (x, y, hair, shirt) => { R(x - 1, y + 1, 4, 2, shirt); R(x, y, 2, 2, hair); };
+      for (let by = 0; by * BS < H; by++) for (let bx = 0; bx * BS < W; bx++) {
+        const x0 = bx * BS + ST, y0 = by * BS + ST, bw = BS - ST, t = Math.floor(hash(bx, by, 5) * 8), k = bx * 131 + by * 17;
+        if (t === 0) {
+          R(x0, y0, bw, bw, '#8A93A0');
+          for (let r = 0; r < 5; r++) {
+            const yy = y0 + 2 + r * 7;
+            R(x0 + 2, yy, bw - 4, 2, '#E6E2D8');
+            for (let i = 0; i < 7; i++) { const xx = x0 + 3 + i * 4; P(xx, yy, '#1C1F24'); P(xx + 1, yy, '#5AA2E8'); if (hash(xx, yy, 6) < 0.8) head(xx, yy + 3, hp(HAIR, hash(xx, yy, 7)), hp(SHIRTS, hash(xx, yy, 8))); }
+          }
+        } else if (t === 1) {
+          R(x0, y0, bw, bw, '#9AA3AB');
+          for (let q = 0; q < 4; q++) {
+            const rx = x0 + 1 + (q % 2) * 17, ry = y0 + 1 + Math.floor(q / 2) * 17;
+            R(rx, ry, 16, 16, '#BFE3F0'); R(rx + 1, ry + 1, 14, 14, '#C7CDD3'); R(rx + 5, ry + 6, 6, 4, '#8A5A3B');
+            [[rx + 3, ry + 3], [rx + 7, ry + 2], [rx + 11, ry + 3], [rx + 3, ry + 10], [rx + 7, ry + 11], [rx + 11, ry + 10]].forEach((p) => { if (hash(p[0], p[1], 9) < 0.8) head(p[0], p[1], hash(p[0], p[1], 10) < 0.4 ? '#E0563B' : hp(HAIR, hash(p[0], p[1], 11)), hp(SUITS, hash(p[0], p[1], 12))); });
+          }
+        } else if (t === 2) {
+          R(x0, y0, bw, bw, '#7F858B');
+          const big = hash(bx, by, 13) < 0.4;
+          if (big) { R(x0 + 13, y0 + 13, 12, 12, '#2B2F36'); R(x0 + 11, y0 + 11, 12, 12, '#B7BDC2'); R(x0 + 13, y0 + 15, 8, 2, '#E8343A'); R(x0 + 15, y0 + 13, 4, 1, '#8E949A'); }
+          for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+            const xx = x0 + 2 + i * 6, yy = y0 + 2 + j * 6;
+            if (big && xx > x0 + 7 && xx < x0 + 26 && yy > y0 + 7 && yy < y0 + 26) continue;
+            if (hash(xx, yy, 14) < 0.55) { R(xx + 1, yy + 1, 3, 3, '#4B5157'); R(xx, yy, 3, 3, '#C9CED2'); P(xx + 1, yy + 1, hash(xx, yy, 15) < 0.6 ? '#E8343A' : '#3FE0E0'); }
+          }
+        } else if (t === 3) {
+          R(x0, y0, bw, bw, '#C7C1B4');
+          for (let n = 0; n < 70; n++) { const xx = x0 + 1 + Math.floor(hash(k, n, 16) * (bw - 3)), yy = y0 + 1 + Math.floor(hash(k, n, 17) * (bw - 3)); head(xx, yy, hash(k, n, 18) < 0.35 ? '#E0563B' : hp(HAIR, hash(k, n, 19)), hp(SUITS, hash(k, n, 20))); }
+        } else if (t === 4) {
+          R(x0, y0, bw, bw, '#2A2E35');
+          for (let i = 0; i < 5; i++) { const xx = x0 + 3 + i * 7; R(xx, y0 + 3, 3, bw - 6, '#15181D'); for (let yy = y0 + 4; yy < y0 + bw - 4; yy += 2) { const q = hash(xx, yy, 21); if (q < 0.4) P(xx + 1, yy, q < 0.3 ? '#3FE07A' : '#3C8DE0'); } }
+          if (hash(bx, by, 22) < 0.5) {
+            const fx = x0 + 10 + Math.floor(hash(bx, by, 23) * 14), fy = y0 + 10 + Math.floor(hash(bx, by, 24) * 14);
+            for (let n = 0; n < 40; n++) { const a = hash(k, n, 25) * 6.283, d = hash(k, n, 26) * 8; P(fx + Math.cos(a) * d + 6, fy + Math.sin(a) * d - 4, hash(k, n, 27) < 0.5 ? '#8E949A' : '#6B7178'); }
+            Ci(fx, fy, 5, '#E8343A'); Ci(fx, fy, 4, '#F28C28'); Ci(fx, fy, 2, '#F2C230');
+          }
+        } else if (t === 5) {
+          R(x0, y0, bw, bw, '#D8D2C6');
+          const ccx = x0 + 16, ccy = y0 + 17;
+          Ci(ccx + 3, ccy + 3, 13, '#A9A398'); Ci(ccx, ccy, 13, '#F4F4F0'); Ci(ccx, ccy, 10, '#6B4423'); Ci(ccx - 1, ccy - 1, 3, '#C9A27A');
+          R(ccx + 13, ccy - 3, 4, 2, '#F4F4F0'); R(ccx + 13, ccy + 2, 4, 2, '#F4F4F0'); R(ccx + 16, ccy - 3, 2, 7, '#F4F4F0');
+        } else if (t === 6) {
+          R(x0, y0, bw, bw, '#D8D2C6');
+          R(x0 + 12, y0 + 6, 16, 28, '#A9A398'); R(x0 + 9, y0 + 3, 16, 28, '#15181D'); R(x0 + 11, y0 + 6, 12, 21, '#3C8DE0');
+          for (let i = 0; i < 4; i++) R(x0 + 12, y0 + 9 + i * 4, 9 - (i % 2) * 3, 2, '#8CC8FF');
+          R(x0 + 20, y0 + 6, 2, 2, '#E8343A');
+        } else {
+          R(x0, y0, bw, bw, '#4B4F56');
+          for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) {
+            const xx = x0 + 2 + i * 7, yy = y0 + 2 + j * 11;
+            R(xx - 1, yy, 1, 9, '#E6E6E6');
+            if (hash(xx, yy, 28) < 0.75) { R(xx + 1, yy + 1, 4, 8, hp(['#D0312D', '#2C6FBF', '#F7F7F2', '#F2C230', '#2B2F36', '#8E949A'], hash(xx, yy, 29))); R(xx + 1, yy + 3, 4, 2, '#1F2A38'); }
+          }
+        }
+      }
+      for (let n = 0; n < (W * H) / 700; n++) {
+        const col = hp(['#D0312D', '#2C6FBF', '#F7F7F2', '#F2C230', '#2B2F36', '#8E949A'], hash(n, 9, 31));
+        if (hash(n, 1, 31) < 0.5) { const sy = Math.floor(hash(n, 2, 31) * H / BS) * BS + (hash(n, 3, 31) < 0.5 ? 0 : 4), sx = Math.floor(hash(n, 4, 31) * W); R(sx, sy, 7, 3, col); R(sx + 4, sy, 1, 3, '#1F2A38'); }
+        else { const sx = Math.floor(hash(n, 2, 31) * W / BS) * BS + (hash(n, 3, 31) < 0.5 ? 0 : 4), sy = Math.floor(hash(n, 4, 31) * H); R(sx, sy, 3, 7, col); R(sx, sy + 4, 3, 1, '#1F2A38'); }
+      }
+      for (let n = 0; n < (W * H) / 6000; n++) { const x = Math.floor(hash(n, 1, 32) * W), y = Math.floor(hash(n, 2, 32) * H); R(x + 4, y + 4, 4, 4, '#2B2F36'); R(x + 1, y + 1, 4, 4, '#4B5157'); P(x, y, '#8E949A'); P(x + 5, y, '#8E949A'); P(x, y + 5, '#8E949A'); P(x + 5, y + 5, '#8E949A'); P(x + 2, y + 2, '#E8343A'); }
+      const fx0 = cx - 83, fy0 = cy - 83, FS = 166;
+      const box = (m, r) => [fx0 - m, fy0 - m, fx0 + FS - 1 + m, fy0 + FS - 1 + m, r];
+      const fill = (b, fn) => { for (let y = b[1]; y <= b[3]; y++) for (let x = b[0]; x <= b[2]; x++) if (inRR(x, y, b[0], b[1], b[2], b[3], b[4])) P(x, y, fn(x, y)); };
+      fill(box(30, [32, 32, 32, 0]), (x, y) => hash(x, y, 40) < 0.04 ? '#5A88B5' : hp(['#2F5F8A', '#2A5680', '#356A96'], hash(x, y, 41)));
+      const wb = box(22, [26, 26, 26, 0]), ib = box(15, [20, 20, 20, 0]);
+      fill([wb[0] + 2, wb[1] + 2, wb[2] + 2, wb[3] + 2, wb[4]], () => '#1F3A55');
+      fill(wb, (x, y) => (x % 5 === 0 || y % 4 === 0) ? '#8E887C' : hp(['#B8B2A6', '#A9A398', '#C4BEB2'], hash(x, y, 42)));
+      fill(ib, (x, y) => hp(['#6DBE5A', '#64B552', '#75C562'], hash(x, y, 43)));
+      for (let y = wb[1]; y <= wb[3]; y++) for (let x = wb[0]; x <= wb[2]; x++) if (inRR(x, y, wb[0], wb[1], wb[2], wb[3], wb[4]) && !inRR(x, y, ib[0], ib[1], ib[2], ib[3], ib[4]) && hash(x, y, 44) < 0.01) { R(x - 1, y + 1, 4, 2, '#F7F7F2'); R(x, y, 2, 2, '#E8C35A'); }
+      for (let y = ib[1]; y <= ib[3]; y++) for (let x = ib[0]; x <= ib[2]; x++) { if (x > fx0 - 6 && x < fx0 + FS + 4 && y > fy0 - 6 && y < fy0 + FS + 4) continue; if (inRR(x, y, ib[0] + 3, ib[1] + 3, ib[2] - 3, ib[3] - 3, [18, 18, 18, 0]) && hash(x, y, 45) < 0.02) { Ci(x + 2, y + 2, 3, '#2E6B2E'); Ci(x, y, 3, '#3E9B3A'); P(x - 1, y - 1, '#56A653'); } }
+      for (let y = fy0 - 2; y < fy0 + FS + 2; y++) for (let x = fx0 - 2; x < fx0 + FS + 2; x++) P(x, y, hp(['#C9A66B', '#C29E62', '#D1AE74'], hash(x, y, 46)));
+      const tex = (k, x, y, X, Y) => {
+        const q = hash(X, Y, 50);
+        if (k === 0) return q < 0.05 ? '#7FE8F8' : hp(['#18D4F0', '#2ADCF4', '#10CBEA'], hash(X, Y, 51));
+        if (k === 1) return y % 4 < 2 ? (q < 0.7 ? hp(['#1AA8E8', '#3BC0F2'], hash(X, Y, 52)) : '#2E7D3A') : '#245F2E';
+        if (k === 2) return q < 0.04 ? '#5AA2E8' : hp(['#1A86D8', '#2290E0', '#157ACC'], hash(X, Y, 53));
+        if (k === 3) return x % 4 < 2 ? hp(['#0CCFB0', '#2EDDC0'], q) : '#6B4F33';
+        if (k === 4) return hp(['#BFAF92', '#C7B89C'], q);
+        if (k === 5) { const dk = x + y > 60; return y % 4 < 2 ? (dk ? '#1DB954' : '#7ED957') : (dk ? '#168F42' : '#5DB43E'); }
+        if (k === 6) return hp(['#10C478', '#18CC80', '#0CB86E'], q);
+        if (k === 7) { const col = mix('#3DBE4E', '#A3CC3A', Math.floor(x / 9) / 5); return y % 3 === 0 ? sh(col, 0.8) : (y < 12 ? sh(col, 1.1) : col); }
+        return x > y ? hp(['#22B35B', '#1FA852'], q) : hp(['#86BE36', '#7DB52F'], q);
+      };
+      const deco = (k, x0, y0) => {
+        if (k === 0) for (let n = 0; n < 6; n++) Ci(x0 + 8 + Math.floor(hash(n, k, 60) * 34), y0 + 8 + Math.floor(hash(n, k, 61) * 34), 2, '#4C9A4A');
+        if (k === 2) { R(x0 + 19, y0 + 23, 10, 4, '#7A5230'); R(x0 + 20, y0 + 22, 8, 4, '#F7F7F2'); R(x0 + 23, y0 + 22, 2, 2, '#E8C35A'); }
+        if (k === 4) {
+          R(x0 + 13, y0 + 15, 26, 22, '#8C7A5E');
+          R(x0 + 11, y0 + 13, 26, 11, '#D8143A'); R(x0 + 11, y0 + 24, 26, 11, '#A80F2E'); R(x0 + 11, y0 + 23, 26, 2, '#7A0E24');
+          Ci(x0 + 42, y0 + 40, 5, '#8E949A'); Ci(x0 + 41, y0 + 39, 5, '#C9CED2'); Ci(x0 + 40, y0 + 38, 2, '#E6E8EA');
+          for (let n = 0; n < 8; n++) R(x0 + 4 + Math.floor(hash(n, k, 62) * 30), y0 + 40 + Math.floor(hash(n, k, 63) * 7), 2, 2, '#F4F4F0');
+        }
+        if (k === 6) for (let n = 0; n < 16; n++) { const xx = x0 + 4 + Math.floor(hash(n, k, 64) * 40), yy = y0 + 4 + Math.floor(hash(n, k, 65) * 40); R(xx, yy, 4, 3, '#F4F4F0'); P(xx + 4, yy + 1, '#2B2B2B'); }
+        if (k === 8) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const tx = x0 + 7 + i * 12, ty = y0 + 7 + j * 12; Ci(tx + 2, ty + 2, 5, '#1E6B33'); Ci(tx, ty, 5, '#3E9B3A'); Ci(tx - 1, ty - 1, 2, '#56A653'); P(tx + 2, ty - 1, '#D8143A'); P(tx - 2, ty + 2, '#D8143A'); }
+      };
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+        const k = j * 3 + i, px0 = fx0 + i * 58, py0 = fy0 + j * 58, r = [4, 4, 4, 4];
+        if (k === 0) r[0] = 14;
+        if (k === 2) r[1] = 14;
+        if (k === 6) r[2] = 14;
+        if (k === 8) r[3] = 0;
+        for (let y = 0; y < 50; y++) for (let x = 0; x < 50; x++) if (inRR(x, y, 0, 0, 49, 49, r)) P(px0 + x, py0 + y, tex(k, x, y, px0 + x, py0 + y));
+        deco(k, px0, py0);
+      }
+      for (let n = 0; n < 18; n++) {
+        const g = hash(n, 1, 70) < 0.5, along = Math.floor(hash(n, 2, 70) * FS), gap = 52 + Math.floor(hash(n, 3, 70) * 2) * 58 + Math.floor(hash(n, 4, 70) * 3);
+        const x = g ? fx0 + gap : fx0 + along, y = g ? fy0 + along : fy0 + gap;
+        R(x - 1, y + 1, 4, 2, hp(['#F7F7F2', '#D0312D', '#9CC7DD'], hash(n, 5, 70))); R(x, y, 2, 2, '#E8C35A');
+      }
+    };
+    genPlan(204, 264);
+
+    // Paint the buffer to the canvas.
+    const canvas = document.getElementById('page');
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(W, H);
+    for (let i = 0; i < W * H; i++) {
+      const c = buf[i] || '#000000';
+      img.data[i * 4] = parseInt(c.slice(1, 3), 16);
+      img.data[i * 4 + 1] = parseInt(c.slice(3, 5), 16);
+      img.data[i * 4 + 2] = parseInt(c.slice(5, 7), 16);
+      img.data[i * 4 + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+})();
+</script>
+</body>
+</html>
