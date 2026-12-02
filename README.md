@@ -1,0 +1,168 @@
+# Operation Butterfly
+
+One page in a book for Matt's 25th anniversary at Source Allies, drawn as a
+top-down pixel-art map and built up layer by layer in code.
+
+## The ask
+
+Operation Butterfly is a company-wide gift: each person makes one page of a
+professionally bound book for Matt, marking 25 years of Source Allies. Pages
+can be anything (handwritten, typed, art), as long as they:
+
+- are a regular **8.5 × 11 in** sheet (they'll be scanned or placed digitally,
+  and resized if needed)
+- include **your name** and **the years you've spent at Source**
+- ideally say something about what Source has meant to you, or how it's
+  helped you grow
+
+**Due by the end of 2026**, sent to the organizer by email or Slack.
+
+## The idea
+
+Source as a port in the AI storm: a collection of smart people weathering it
+together.
+
+The page is a **plan view, a pixel-art map seen from straight above**:
+
+- **The center is a calm, walled farm.** Its nine fields are laid out exactly
+  like the Source Allies logo: a 3 × 3 grid of rounded squares, with the outer
+  corners rounded top-left, top-right and bottom-left and square bottom-right.
+  The fields carry the logo's colors:
+
+  | | left | middle | right |
+  |---|---|---|---|
+  | **top** | cyan pond | blue flower rows | deep-blue pond (someone fishing) |
+  | **middle** | teal crop rows | **red barn** (the logo's red center) | light-green rows with the darker diagonal swoosh |
+  | **bottom** | green pasture (sheep) | green-to-yellow-green wheat | olive-green orchard with a darker diagonal |
+
+  Dirt paths run between the fields, with farmers, chickens, trees on the
+  margins and a few people standing on the wall.
+- **A stone wall and a moat** follow the logo's outer silhouette.
+- **Outside the wall is chaos**: a city grid in the spirit of Bosch's *Garden
+  of Earthly Delights*, drawn as dense pixel art. Open-plan offices with the
+  roofs taken off, glass meeting rooms packed with red-faced suits, robot
+  yards, crowds of business guys, server rooms on fire, a giant coffee cup, a
+  giant phone with a notification dot, parking lots, traffic and drones.
+
+The logo should read instantly from the plan view. Everything else rewards a
+long look.
+
+### Influences
+
+- Hieronymus Bosch, *The Garden of Earthly Delights*: density, many small stories
+- eBoy's Pixorama city posters and Floor796: dense, detailed pixel art
+- Röyksopp, "Remind Me" (H5) and Isotype (Neurath and Arntz): the city as an information diagram
+- Lego and IKEA instructions: wordless, clean, friendly objects
+- Woodblock prints, letterpress and M. C. Escher: limited palettes, a visible process
+
+### Approach: AI as a tool, not an image generator
+
+This should not look like an AI-generated imitation of a style. Every pixel is
+placed by code: procedural generation with a seeded random number generator,
+plus hand-authored sprites and pixel data. Claude works as the design and
+engineering team, writing and refining that code. Nothing is produced by an
+image model.
+
+## Page spec
+
+- **Final size:** US Letter, portrait, 8.5 × 11 in.
+- **Logical pixel grid (proposed): 425 × 550.** It scales by whole numbers to
+  print and screen:
+  - ×6 = **2550 × 3300**, Letter at exactly 300 dpi, for print
+  - ×2 = 850 × 1100, for on-screen viewing
+
+  Whole-number scaling keeps every pixel crisp. (The early concept used
+  408 × 528, which doesn't divide evenly into 300 dpi.)
+- **Required text:** name (Nate Roling) and years at Source (2026–). Keep it
+  small and pixel-native, like a map's legend or cartouche, so the page stays
+  mostly image.
+- **Deliverable:** a print-ready PNG at 2550 × 3300, plus a PDF.
+
+## Architecture: layers
+
+The image is a stack of **layers**, each in its own module, so it can be built
+up and refined over many sessions without one giant script. Every layer draws
+into a shared logical pixel buffer, in order. Later layers paint over earlier
+ones.
+
+Proposed stack, from bottom to top:
+
+| # | Layer | Contents |
+|---|---|---|
+| 1 | `ground` | Base terrain and asphalt, the city street grid, lane markings |
+| 2 | `city-blocks` | District floors and roofs: offices, meeting rooms, robot yards, plazas, server rooms, parking, giant objects |
+| 3 | `city-life` | People, suits, robots, cars, drones, fires and smoke |
+| 4 | `moat` | Water ring following the logo silhouette |
+| 5 | `wall` | Stone wall and its shadow, people on the wall |
+| 6 | `farm-grounds` | Grass margin, dirt paths, margin trees |
+| 7 | `fields` | The nine logo fields and their textures |
+| 8 | `farm-life` | Barn, silo, sheep, orchard, boat, farmers, chickens |
+| 9 | `details` | Hidden references and small stories for the long look |
+| 10 | `legend` | Name and years, as a pixel-art cartouche |
+
+Layers may be split, merged or reordered as the work evolves. The layer list
+lives in one manifest, so the viewer and the exporter always agree on the
+order.
+
+Principles:
+
+- **Deterministic:** each layer uses a seeded random number generator, so the
+  same code always produces the same pixels.
+- **Shared palette:** one palette file. Layers use named colors, not loose hex
+  values.
+- **Shared geometry:** farm, wall and moat dimensions come from one module, so
+  layers stay aligned.
+- **No build step if possible:** plain ES modules that run directly in the
+  browser and in Node, so GitHub Pages can serve the repo as-is.
+
+## The viewer (GitHub Pages)
+
+An interactive, layer-by-layer viewer published with GitHub Pages:
+
+- the composite image at whole-number zoom, with crisp pixels and a pixel grid
+  at high zoom
+- a layer list with a show/hide toggle for each layer, plus solo (show only
+  this layer)
+- a build-up scrubber that adds layers one at a time, bottom to top
+- highlighting of the pixels a layer contributes
+- pan and zoom, to explore the detail
+- an export button for the 2550 × 3300 PNG
+
+## Proposed repo layout
+
+```
+index.html          viewer (served by GitHub Pages)
+viewer/             viewer UI code
+art/
+  manifest.js       ordered list of layers
+  palette.js        named colors
+  geometry.js       page size, farm/wall/moat dimensions, logo grid
+  lib/              raster buffer, seeded RNG, drawing primitives, sprites
+  layers/           one module per layer (ground.js, fields.js, ...)
+scripts/export.js   Node script: render to PNG at ×6
+docs/               notes, decisions, changelog
+```
+
+## Working on it
+
+Editing happens in a dedicated Claude project, one focused session at a time:
+
+1. Pick a layer, or one new layer, to work on.
+2. Change only that layer's module (plus shared palette or geometry if needed).
+3. Check it in the viewer, both solo and composited.
+4. Commit with a message that names the layer.
+5. Note any decisions or open questions in `docs/`.
+
+## Status
+
+- [x] Concept explored: several directions were tried, and the plan view was chosen
+- [ ] Settle the logical grid (425 × 550 proposed)
+- [ ] Scaffold: buffer, RNG, palette, geometry, manifest
+- [ ] Viewer and GitHub Pages
+- [ ] Layers 1–10
+- [ ] Export at 300 dpi and proof print
+- [ ] Send to the organizer by Dec 31, 2026
+
+The concept prototype (a single-script plan-view render) lives in a Claude
+design canvas:
+https://claude.ai/artifact/9nWPu3guw6Skuxqmog5tLi#artboard-round2-Plan
