@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operation Butterfly</title>
+<link rel="stylesheet" href="viewer/viewer.css">
+</head>
+<body>
+<aside class="panel">
+  <h1>Operation Butterfly</h1>
+  <p class="sub">425 × 550 logical pixels · layers bottom to top</p>
+  <div class="row">
+    <label>Zoom
+      <select id="zoom">
+        <option value="1">×1</option>
+        <option value="2" selected>×2</option>
+        <option value="3">×3</option>
+        <option value="4">×4</option>
+        <option value="6">×6</option>
+        <option value="8">×8</option>
+      </select>
+    </label>
+    <button id="show-all" type="button">Show all</button>
+  </div>
+  <ol id="layers" class="layers"></ol>
+  <div class="row">
+    <button id="export" type="button">Export PNG (2550 × 3300)</button>
+  </div>
+  <p id="status" class="sub"></p>
+</aside>
+<main class="stage">
+  <canvas id="page" role="img" aria-label="Operation Butterfly page, composited from the visible layers"></canvas>
+</main>
+<script type="module" src="viewer/viewer.js"></script>
+</body>
+</html>
