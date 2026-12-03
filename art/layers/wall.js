@@ -1,5 +1,5 @@
 // Layer 5: wall. Stone wall with its shadow on the water, and people standing on it.
-import { WALL, INNER } from '../geometry.js';
+import { WALL, INNER, MOAT } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
 export default {
@@ -7,8 +7,9 @@ export default {
   name: 'Wall',
   draw({ fillRR, inRR, R }) {
     const [x0, y0, x1, y1, r] = WALL;
-    // Shadow, offset down-right onto the moat.
-    fillRR([x0 + 2, y0 + 2, x1 + 2, y1 + 2, r], () => 'waterShadow');
+    // Shadow, offset down-right onto the moat (and only onto the water).
+    const onWater = (x, y) => inRR(x, y, MOAT[0], MOAT[1], MOAT[2], MOAT[3], MOAT[4]);
+    fillRR([x0 + 2, y0 + 2, x1 + 2, y1 + 2, r], (x, y) => (onWater(x, y) ? 'waterShadow' : null));
     // Stone with a mortar grid.
     fillRR(WALL, (x, y) => (x % 5 === 0 || y % 4 === 0 ? 'mortar' : pick(['stone', 'stone2', 'stone3'], hash(x, y, 42))));
     // People on the wall (only on the ring between the wall's outer edge and the inner grass).

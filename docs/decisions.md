@@ -16,7 +16,17 @@
   before they're written.
 - **`shade(c, k)`** matches the prototype: k > 1 extrapolates away from black.
 
+## 2026-12-03: smaller farm, on the block grid
+
+- **The moat fills a 4 × 4 square of city blocks** (blocks 3–6 across, 4–7
+  down), so three whole blocks of city show left and right, four above and
+  five below. The streets around it stay visible.
+- Fields shrink to **37 px** with **6 px** paths (grid 123 px). Moat, wall and
+  inner grass are 19, 13 and 8 px out from the grid.
+- Field textures that used fixed pixel numbers now scale with `CELL`.
+- The wall's shadow is clipped to the water.
+- `city-blocks` can skip the farm by skipping blocks in `FARM_AREA`.
+
 ## Open questions
 
-- Does the farm stay at prototype size on the slightly larger page, or grow?
 - Where does the legend sit (corner cartouche vs. along the moat)?
