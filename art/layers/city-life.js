@@ -1,8 +1,11 @@
-// Layer 3: city life. Not started yet: see the layer table in the README.
+// Layer 3: city life. People, noise and small stories, one district module
+// each (see art/districts/), drawn over the city-blocks layer.
+import { drawOfficeLife } from '../districts/open-office.js';
 
 export default {
   id: 'city-life',
   name: 'City life',
-  todo: true,
-  draw() {},
+  draw(d) {
+    drawOfficeLife(d); // bottom-right 3 × 3: crowded open-plan office
+  },
 };

@@ -27,6 +27,19 @@
 - The wall's shadow is clipped to the water.
 - `city-blocks` can skip the farm by skipping blocks in `FARM_AREA`.
 
+## 2026-12-03: first district, the open-plan office
+
+- **Districts live in `art/districts/`**, one module per district, each
+  exporting a floor half (called from `city-blocks`) and a life half (called
+  from `city-life`). Several districts can then be worked on in parallel
+  without fighting over one layer file.
+- **The open-plan office fills the bottom-right 3 × 3 blocks** (blocks 7–9
+  across, 10–12 down) as one building: the streets between those blocks are
+  built over.
+- People are 4 × 2 px from above (shoulders and a 2 × 2 head); faces that
+  show are red 30% of the time. Noise is drawn as yellow rays, speech bubbles
+  ('!', '!!', grawlix) and small storm clouds.
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?

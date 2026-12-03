@@ -1,8 +1,11 @@
-// Layer 2: city blocks. Not started yet: see the layer table in the README.
+// Layer 2: city blocks. District floors and roofs, one district module each
+// (see art/districts/). Blocks not yet given a district stay bare street.
+import { drawOfficeFloor } from '../districts/open-office.js';
 
 export default {
   id: 'city-blocks',
   name: 'City blocks',
-  todo: true,
-  draw() {},
+  draw(d) {
+    drawOfficeFloor(d); // bottom-right 3 × 3: crowded open-plan office
+  },
 };
