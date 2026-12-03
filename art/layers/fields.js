@@ -15,13 +15,13 @@ function texture(k, x, y, X, Y) {
     case 3: return x % 4 < 2 ? pick(['teal', 'teal2'], q) : 'tilledSoil';
     case 4: return pick(['barnYard', 'barnYard2'], q);
     case 5: {
-      const dark = x + y > 60; // the logo's darker diagonal swoosh
+      const dark = x + y > CELL * 1.2; // the logo's darker diagonal swoosh
       return y % 4 < 2 ? (dark ? 'swoosh' : 'lightGreen') : (dark ? 'swooshGap' : 'lightGreenGap');
     }
     case 6: return pick(['pasture', 'pasture2', 'pasture3'], q);
     case 7: {
-      const col = mix(C.wheatGreen, C.wheatYellow, Math.floor(x / 9) / 5);
-      return y % 3 === 0 ? shade(col, 0.8) : y < 12 ? shade(col, 1.1) : col;
+      const col = mix(C.wheatGreen, C.wheatYellow, Math.floor((x * 6) / CELL) / 5);
+      return y % 3 === 0 ? shade(col, 0.8) : y < CELL * 0.24 ? shade(col, 1.1) : col;
     }
     default: return x > y ? pick(['orchardDiag', 'orchardDiag2'], q) : pick(['orchard', 'orchard2'], q);
   }

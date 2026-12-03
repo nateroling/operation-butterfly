@@ -1,6 +1,6 @@
 // Layer 6: farm grounds. Grass inside the wall, trees on the margins, and the
 // dirt under the field grid that shows through as paths between fields.
-import { INNER, FARM } from '../geometry.js';
+import { INNER, FARM, GAP } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
 export default {
@@ -12,8 +12,9 @@ export default {
     // Margin trees, kept off the field grid.
     const [ix0, iy0, ix1, iy1] = INNER;
     for (let y = iy0; y <= iy1; y++) for (let x = ix0; x <= ix1; x++) {
-      if (x > FARM.x - 6 && x < FARM.x + FARM.size + 4 && y > FARM.y - 6 && y < FARM.y + FARM.size + 4) continue;
-      if (inRR(x, y, ix0 + 3, iy0 + 3, ix1 - 3, iy1 - 3, [18, 18, 18, 0]) && hash(x, y, 45) < 0.02) {
+      const near = GAP / 2; // keep trees from spilling onto the fields
+      if (x > FARM.x - near && x < FARM.x + FARM.size + near - 2 && y > FARM.y - near && y < FARM.y + FARM.size + near - 2) continue;
+      if (inRR(x, y, ix0 + 3, iy0 + 3, ix1 - 3, iy1 - 3, INNER[4].map((r) => Math.max(0, r - 3))) && hash(x, y, 45) < 0.02) {
         Ci(x + 2, y + 2, 3, 'treeDark'); Ci(x, y, 3, 'tree'); P(x - 1, y - 1, 'treeLight');
       }
     }
