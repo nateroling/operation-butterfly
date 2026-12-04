@@ -14,14 +14,14 @@ export default {
     for (let y = iy0; y <= iy1; y++) for (let x = ix0; x <= ix1; x++) {
       const near = GAP / 2; // keep trees from spilling onto the fields
       if (x > FARM.x - near && x < FARM.x + FARM.size + near - 2 && y > FARM.y - near && y < FARM.y + FARM.size + near - 2) continue;
-      if (inRR(x, y, ix0 + 3, iy0 + 3, ix1 - 3, iy1 - 3, INNER[4].map((r) => Math.max(0, r - 3))) && hash(x, y, 45) < 0.02) {
-        Ci(x + 2, y + 2, 3, 'treeDark'); Ci(x, y, 3, 'tree'); P(x - 1, y - 1, 'treeLight');
+      if (inRR(x, y, ix0 + 6, iy0 + 6, ix1 - 6, iy1 - 6, INNER[4].map((r) => Math.max(0, r - 6))) && hash(x, y, 45) < 0.005) {
+        Ci(x + 3, y + 3, 6, 'treeDark'); Ci(x, y, 6, 'tree'); Ci(x - 2, y - 2, 2, 'treeLight');
       }
     }
 
-    // Dirt under the whole field grid, two px wider on each side.
-    for (let y = FARM.y - 2; y < FARM.y + FARM.size + 2; y++)
-      for (let x = FARM.x - 2; x < FARM.x + FARM.size + 2; x++)
+    // Dirt under the whole field grid, four px wider on each side.
+    for (let y = FARM.y - 4; y < FARM.y + FARM.size + 4; y++)
+      for (let x = FARM.x - 4; x < FARM.x + FARM.size + 4; x++)
         P(x, y, pick(['dirt', 'dirt2', 'dirt3'], hash(x, y, 46)));
   },
 };

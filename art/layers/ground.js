@@ -6,10 +6,11 @@ export default {
   name: 'Ground',
   draw({ fillAll }) {
     const { block, street } = CITY;
-    const mid = Math.floor(street / 2);
+    const mid = street / 2; // the centre line is 2 px wide: mid - 1 and mid
     fillAll((x, y) => {
       const mx = x % block, my = y % block;
-      const dash = (mx === mid && y % 6 < 3) || (my === mid && x % 6 < 3);
+      const onX = mx === mid - 1 || mx === mid, onY = my === mid - 1 || my === mid;
+      const dash = (onX && y % 12 < 6) || (onY && x % 12 < 6);
       return dash ? 'streetDash' : 'street';
     });
   },

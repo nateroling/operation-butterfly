@@ -25,11 +25,12 @@ export function color(c) {
   return pack(hex);
 }
 
-export function painter(buf) {
+/** A painter bound to one buffer. (ox, oy) shifts every draw call, for modules drawn in a local frame. */
+export function painter(buf, ox = 0, oy = 0) {
   const { w: W, h: H, data } = buf;
 
   const P = (x, y, c) => {
-    x = Math.floor(x); y = Math.floor(y);
+    x = Math.floor(x) + ox; y = Math.floor(y) + oy;
     if (x < 0 || y < 0 || x >= W || y >= H) return;
     const v = color(c);
     if (v) data[y * W + x] = v;
@@ -61,5 +62,8 @@ export function painter(buf) {
   /** Fill every pixel of the page with fn(x, y) → color. */
   const fillAll = (fn) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) P(x, y, fn(x, y)); };
 
-  return { W, H, P, R, Ci, El, S, SS, line, fillRR, fillAll, inRR };
+  /** The same painter, with its origin moved to (x, y) of this one. */
+  const at = (x, y) => painter(buf, ox + x, oy + y);
+
+  return { W, H, P, R, Ci, El, S, SS, line, fillRR, fillAll, inRR, at };
 }

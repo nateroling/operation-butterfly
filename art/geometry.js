@@ -1,11 +1,11 @@
 // Shared geometry: page size and the farm / wall / moat boxes.
 // Every layer that needs to line up with the farm reads from here.
 
-/** Logical pixel grid. ×6 = 2550 × 3300 (Letter at 300 dpi), ×2 = 850 × 1100 for screen. */
-export const PAGE = { w: 425, h: 550, printScale: 6, screenScale: 2 };
+/** Logical pixel grid. ×3 = 2550 × 3300 (Letter at 300 dpi), ×1 for screen. */
+export const PAGE = { w: 850, h: 1100, printScale: 3, screenScale: 1 };
 
 /** City street grid: blocks repeat every BLOCK px; the first STREET px of each repeat are road. */
-export const CITY = { block: 42, street: 7 };
+export const CITY = { block: 84, street: 14 };
 
 /**
  * The farm sits on the city grid: the moat fills the inside of a square of
@@ -17,16 +17,16 @@ export const FARM_AREA = { bx: 3, by: 4, blocks: 4 };
 const AREA = {
   x: FARM_AREA.bx * CITY.block + CITY.street,
   y: FARM_AREA.by * CITY.block + CITY.street,
-  size: FARM_AREA.blocks * CITY.block - CITY.street, // 161
+  size: FARM_AREA.blocks * CITY.block - CITY.street, // 322
 };
 
 /** Ring widths, measured outward from the field grid's edge. */
-export const RINGS = { moat: 19, wall: 13, inner: 8 };
+export const RINGS = { moat: 38, wall: 26, inner: 16 };
 
 /** The logo grid: 3 × 3 fields of CELL px with GAP px dirt paths between. */
-export const GAP = 6;
-export const FARM_SIZE = AREA.size - 2 * RINGS.moat; // 123
-export const CELL = (FARM_SIZE - 2 * GAP) / 3; // 37
+export const GAP = 12;
+export const FARM_SIZE = AREA.size - 2 * RINGS.moat; // 246
+export const CELL = (FARM_SIZE - 2 * GAP) / 3; // 74
 if (!Number.isInteger(CELL)) throw new Error(`Field size must be whole pixels, got ${CELL}`);
 export const PITCH = CELL + GAP;
 
@@ -52,12 +52,12 @@ export function logoBox(margin, radius) {
 }
 
 /** Rings, from outside in. Margins are measured from the field grid's edge. */
-export const MOAT = logoBox(RINGS.moat, 22);
-export const WALL = logoBox(RINGS.wall, 18);
-export const INNER = logoBox(RINGS.inner, 14); // grass inside the wall
+export const MOAT = logoBox(RINGS.moat, 44);
+export const WALL = logoBox(RINGS.wall, 36);
+export const INNER = logoBox(RINGS.inner, 28); // grass inside the wall
 
 /** Field corner radii: the logo's big outer corners, and the small inner ones. */
-export const FIELD_RADIUS = { outer: 10, inner: 3 };
+export const FIELD_RADIUS = { outer: 20, inner: 6 };
 
 /**
  * The nine fields in logo order (row-major, top-left first).
