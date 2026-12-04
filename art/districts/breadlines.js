@@ -18,7 +18,7 @@ import { palette } from '../palette.js';
 import { shade } from '../lib/color.js';
 import { hash, pick, rng } from '../lib/rng.js';
 import { CITY } from '../geometry.js';
-import { person, sprite, bubble, burst, gloom, vein, sweat, sign, text, SKINS, HAIRS } from './figures.js';
+import { person, sprite, robot, bubble, burst, gloom, vein, sweat, sign, text, SKINS, HAIRS } from './figures.js';
 
 /** Which city blocks the lot covers (block indices, like FARM_AREA). */
 export const BREADLINES = { bx: 0, by: 0, blocks: 3 };
@@ -88,19 +88,6 @@ const POSE_LEN = { box: 3, bowl: 2, bread: 2, ticket: 1, laptop: 3, coffee: 1, s
 function queuer(P, x, sy, dir, pal, pose) {
   const h = 5 + (POSE_LEN[pose] ?? 1);
   person(P, x, dir === 'up' ? sy + SLOT - h : sy, dir, pal, pose);
-}
-
-/** A robot, from above: boxy head, cyan visor, arms. Faces 'down' or 'up'. */
-const ROBOT = [
-  '.aaaaaa.',
-  'aAAAAAAa',
-  'aAvvvvAa',
-  'aAAAAAAa',
-  'k.aaaa.k',
-];
-function robot(P, x, y, dir = 'down', extra = []) {
-  sprite(P, x, y, dir, ROBOT.concat(extra), { a: 'robotDark', A: 'robot', v: 'visor', k: 'robotLight', s: 'steel', o: 'soup', b: 'bread', r: 'angry' });
-  P(x + 4, dir === 'down' ? y - 1 : y + 5 + extra.length, 'angry'); // antenna light
 }
 
 /** A pigeon, 3 × 2. */

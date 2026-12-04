@@ -2,6 +2,7 @@
 // each (see art/districts/), drawn over the city-blocks layer.
 import { drawOfficeLife } from '../districts/open-office.js';
 import { drawBreadlinesLife } from '../districts/breadlines.js';
+import { drawStageLife } from '../districts/vibe-stage.js';
 
 export default {
   id: 'city-life',
@@ -9,5 +10,6 @@ export default {
   draw(d) {
     drawOfficeLife(d); // bottom-right 3 × 3: crowded open-plan office
     drawBreadlinesLife(d); // top-left 3 × 3: the breadlines
+    drawStageLife(d); // top-right 3 × 3: the vibe coding keynote
   },
 };

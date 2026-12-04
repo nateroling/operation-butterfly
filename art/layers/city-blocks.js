@@ -2,6 +2,7 @@
 // (see art/districts/). Blocks not yet given a district stay bare street.
 import { drawOfficeFloor } from '../districts/open-office.js';
 import { drawBreadlinesFloor } from '../districts/breadlines.js';
+import { drawStageFloor } from '../districts/vibe-stage.js';
 
 export default {
   id: 'city-blocks',
@@ -9,5 +10,6 @@ export default {
   draw(d) {
     drawOfficeFloor(d); // bottom-right 3 × 3: crowded open-plan office
     drawBreadlinesFloor(d); // top-left 3 × 3: the breadlines
+    drawStageFloor(d); // top-right 3 × 3: the vibe coding keynote
   },
 };

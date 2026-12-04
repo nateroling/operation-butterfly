@@ -75,6 +75,21 @@
   every district (the office renders pixel-identical). It also holds a 3 × 5
   pixel font and `sign()` for readable text.
 
+## 2026-12-04: third district, the vibe coding keynote
+
+- **The keynote hall fills the top-right 3 × 3 blocks** (blocks 7–9 across,
+  0–2 down), `art/districts/vibe-stage.js`. Roof off: a stage with a
+  wall-sized LED screen (VIBE CODING, SHIP 1000X - READ 0 LINES, a VIBES
+  chart that breaks through the frame), lasers, fog, confetti, a robot DJ and
+  an inflatable AI rocket.
+- Deliberately the loudest palette on the page (new `neon*` colors), against
+  264 hot pink seats that are nearly all empty: a front row of robots
+  "RESERVED: AGENTS", a dozen humans asleep or on their phones in the back,
+  the fleece-vest guy from the breadlines' VIP lane cheering, a tumbleweed at
+  the Q&A mic, untouched swag, LIVE: 3 VIEWERS.
+- `robot()` moved from breadlines.js to figures.js so districts share it
+  (breadlines renders pixel-identical).
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?

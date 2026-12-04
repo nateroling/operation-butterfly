@@ -100,6 +100,20 @@ export function person(P, x, y, dir, pal, pose = 'stand') {
   if (pose === 'clutch' && (dir === 'down' || dir === 'up')) { P(x - 1, y + 2, pal.S); P(x + 8, y + 2, pal.S); } // elbows
 }
 
+// Robots: the staff that replaced everyone. Same scale as a person.
+/** A robot, from above: boxy head, cyan visor, arms. Faces 'down' or 'up'. */
+export const ROBOT = [
+  '.aaaaaa.',
+  'aAAAAAAa',
+  'aAvvvvAa',
+  'aAAAAAAa',
+  'k.aaaa.k',
+];
+export function robot(P, x, y, dir = 'down', extra = []) {
+  sprite(P, x, y, dir, ROBOT.concat(extra), { a: 'robotDark', A: 'robot', v: 'visor', k: 'robotLight', s: 'steel', o: 'soup', b: 'bread', r: 'angry' });
+  P(x + 4, dir === 'down' ? y - 1 : y + 5 + extra.length, 'angry'); // antenna light
+}
+
 // ------------------------------------------------------------ noise marks
 
 export const GLYPHS = {
