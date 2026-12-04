@@ -66,10 +66,13 @@ image model.
 ## Page spec
 
 - **Final size:** US Letter, portrait, 8.5 × 11 in.
-- **Logical pixel grid (proposed): 425 × 550.** It scales by whole numbers to
-  print and screen:
-  - ×6 = **2550 × 3300**, Letter at exactly 300 dpi, for print
-  - ×2 = 850 × 1100, for on-screen viewing
+- **Logical pixel grid: 850 × 1100.** It scales by whole numbers to print and
+  screen:
+  - ×3 = **2550 × 3300**, Letter at exactly 300 dpi, for print
+  - ×1 = 850 × 1100, for on-screen viewing
+
+  (It started at 425 × 550; that was doubled so small figures could have
+  faces. See `docs/decisions.md`.)
 
   Whole-number scaling keeps every pixel crisp. (The early concept used
   408 × 528, which doesn't divide evenly into 300 dpi.)
@@ -139,7 +142,7 @@ art/
   geometry.js       page size, farm/wall/moat dimensions, logo grid
   lib/              raster buffer, seeded RNG, drawing primitives, sprites
   layers/           one module per layer (ground.js, fields.js, ...)
-scripts/export.js   Node script: render to PNG at ×6
+scripts/export.js   Node script: render to PNG at ×3
 docs/               notes, decisions, changelog
 ```
 
@@ -151,7 +154,7 @@ modules from `file://`):
 ```
 python3 -m http.server 8000     # then open http://localhost:8000
 node scripts/export.js          # out/operation-butterfly.png, 2550 × 3300 at 300 dpi
-node scripts/export.js 2        # out/operation-butterfly@2x.png, 850 × 1100
+node scripts/export.js 1        # out/operation-butterfly@1x.png, 850 × 1100
 ```
 
 No dependencies and no build step. `out/` is ignored by git.
@@ -160,7 +163,7 @@ No dependencies and no build step. `out/` is ignored by git.
 
 A layer is a module in `art/layers/` that default-exports
 `{ id, name, draw(d) }`, and is listed in `art/manifest.js`. `draw` gets a
-painter bound to that layer's own 425 × 550 buffer:
+painter bound to that layer's own 850 × 1100 buffer:
 
 - `P(x, y, c)`, `R(x, y, w, h, c)`, `Ci(cx, cy, r, c)`, `El(cx, cy, rx, ry, c)`,
   `line(x0, y0, x1, y1, c)`, `S(x, y, rows, pal)` and `SS(...)` for sprites,
@@ -187,7 +190,7 @@ Editing happens in a dedicated Claude project, one focused session at a time:
 ## Status
 
 - [x] Concept explored: several directions were tried, and the plan view was chosen
-- [x] Settle the logical grid: 425 × 550
+- [x] Settle the logical grid: 850 × 1100 (doubled from 425 × 550)
 - [x] Scaffold: buffer, RNG, palette, geometry, manifest, Node export
 - [x] Bare viewer (show/hide, solo, zoom, export)
 - [ ] Turn on GitHub Pages

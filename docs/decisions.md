@@ -47,10 +47,19 @@
   its pixels is 3 × 3 at 300 dpi instead of 6 × 6). People get faces (eyes,
   frowns, shouting mouths), and there's room for monitors, keyboards, mugs,
   anger marks and readable speech bubbles.
-- It is **not on the page yet**. `node scripts/export-district.js` renders it
-  on its own and side by side with the current version. Putting it on the
-  page means the compositor has to support a district at a finer grid than
-  the page (or the whole page moves to 850 × 1100).
+- Nate liked it, and chose to move the whole page to that density (below).
+
+## 2026-12-04: the page grid doubles to 850 × 1100
+
+- **Grid is 850 × 1100; print scale is ×3** (still exactly 2550 × 3300 at
+  300 dpi). Every geometry constant doubled: blocks 84 px with 14 px streets,
+  fields 74 px with 12 px paths, moat / wall / inner rings 38 / 26 / 16 px.
+- Layer textures with fixed pixel periods (row stripes, mortar grid, lane
+  dashes, trees, people on the wall) were doubled so the farm looks the same,
+  just finer. Per-pixel speckle noise is now at the finer grain.
+- The open-plan office's 2× drawing replaced the old one. Districts draw in a
+  local frame through `d.at(x, y)`, a painter shifted to the district's
+  corner.
 
 ## Open questions
 
