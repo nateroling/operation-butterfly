@@ -40,6 +40,18 @@
   show are red 30% of the time. Noise is drawn as yellow rays, speech bubbles
   ('!', '!!', grawlix) and small storm clouds.
 
+## 2026-12-04: trying the office at 2× density
+
+- Nate felt too much detail was lost at page density. `art/districts/open-office-hd.js`
+  redraws the office on its own 238 × 238 grid in the same footprint (each of
+  its pixels is 3 × 3 at 300 dpi instead of 6 × 6). People get faces (eyes,
+  frowns, shouting mouths), and there's room for monitors, keyboards, mugs,
+  anger marks and readable speech bubbles.
+- It is **not on the page yet**. `node scripts/export-district.js` renders it
+  on its own and side by side with the current version. Putting it on the
+  page means the compositor has to support a district at a finer grid than
+  the page (or the whole page moves to 850 × 1100).
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?
