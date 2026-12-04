@@ -61,6 +61,20 @@
   local frame through `d.at(x, y)`, a painter shifted to the district's
   corner.
 
+## 2026-12-04: second district, the breadlines
+
+- **The breadlines fill the top-left 3 × 3 blocks** (blocks 0–2 across, 0–2
+  down), diagonally across the farm from the office, as one fenced concrete
+  lot with a brick soup kitchen along its top. The queue's tail runs out the
+  south gate and along the street to the east.
+- Same density and tone as the office: an 11-lane switchback queue (~230
+  people, half still carrying their desk in a box), one serving window open
+  out of ten and staffed by robots, "now serving 3" against ticket 4812, an
+  empty velvet-rope VIP lane, burning barrels, porta-potties, a dumpster.
+- **People and noise marks moved to `art/districts/figures.js`**, shared by
+  every district (the office renders pixel-identical). It also holds a 3 × 5
+  pixel font and `sign()` for readable text.
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?
