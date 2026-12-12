@@ -2,7 +2,7 @@
 // below the centre (bx 3–6, by 8): NATE ROLING 2026 -, set in the 3 × 5 font
 // at 3×, on a bright lawn with flowerbeds and big trees, like the source. A path runs north from it to the centre's
 // south entrance (page x ~410–443), and one figure, just arriving, walks up
-// it into the centre. Footprints behind.
+// it into the centre, the same size as every other figure. Footprints behind.
 import { palette } from '../palette.js';
 import { shade } from '../lib/color.js';
 import { hash } from '../lib/rng.js';
@@ -40,15 +40,14 @@ export default {
     // Footprints from the title up the path, and the one walking in.
     const mid = Math.floor((PATH.x0 + PATH.x1) / 2);
     for (let y = 40; y > 20; y -= 4) P(mid - 2 + ((y >> 2) % 2) * 3, y, 'pavingJoint');
-    // Drawn at 2×, so the one arriving reads as the page's protagonist.
-    const fx = mid - 8, fy = 4;
-    const P2 = (x, y, c) => R(fx + x * 2, fy + y * 2, 2, 2, c);
-    person(P2, 0, 0, 'up', {
+    // Same size as everyone else in the source: just one more person arriving.
+    const fx = mid - 4, fy = 10;
+    person(P, fx, fy, 'up', {
       S: 'shirtBlue', s: shade(palette.shirtBlue, 0.78), h: 'hairBrown', H: shade(palette.hairBrown, 1.25),
       f: 'skin1', k: 'skin1', E: 'ink', M: '#5A2A20', O: 'ink', B: 'courierTeal',
     }, 'stand');
     // A backpack.
-    R(fx + 4, fy + 6, 8, 5, 'courierTeal'); R(fx + 5, fy + 6, 6, 1, shade(palette.courierTeal, 0.7));
+    R(fx + 2, fy + 3, 4, 2, 'courierTeal'); R(fx + 2, fy + 3, 4, 1, shade(palette.courierTeal, 0.7));
 
     // The big trees: one either side of the path, and big ones at both ends.
     const t = d.at(X0, Y0);
