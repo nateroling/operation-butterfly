@@ -105,6 +105,18 @@
   pre-stacked); suits planning REORG 4.0; the fleece-vest guy putting in
   the corner office.
 
+## 2026-12-12: the startup slot machine
+
+- **A casino 2 blocks wide and 3 tall, east of the farm** (blocks 7–8
+  across, 4–6 down), `art/districts/slot-machine.js`. Red casino carpet, bulb-lined walls, no windows.
+- A MEGA machine (JACKPOT: UNICORN, two rockets and a third reel still
+  spinning) with a founder hanging off the lever and cofounders praying; an
+  odds board (IPO 0, ACQ 1, PIVOT 9, DEAD 90); the fleece-vest guy selling
+  CHIPS 4 EQUITY. A mobbed row of AI machines, a ghost-town row of NFT, DAO,
+  VR, IOT ones under cobwebs. Pivot roulette with every chip on AI, a closed
+  IPO window, a BRIDGE LOAN ATM, a burn-rate barrel, and NO CLOCKS, NO
+  WINDOWS, NO REVENUE by the door.
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?

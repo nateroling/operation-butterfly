@@ -6,6 +6,7 @@ import { drawStageFloor } from '../districts/vibe-stage.js';
 import { drawFreelanceFloor } from '../districts/freelance.js';
 import { drawGrinderFloor } from '../districts/meat-grinder.js';
 import { drawCubesFloor } from '../districts/cubes.js';
+import { drawSlotsFloor } from '../districts/slot-machine.js';
 
 export default {
   id: 'city-blocks',
@@ -17,5 +18,6 @@ export default {
     drawFreelanceFloor(d); // west edge 2 × 2: the freelance grind
     drawGrinderFloor(d); // bx 0–2, by 7–8: the burnout meat grinder
     drawCubesFloor(d); // bottom-left 3 × 3: the corporate cube farm
+    drawSlotsFloor(d); // east of the farm, 2 × 3: the startup slot machine
   },
 };

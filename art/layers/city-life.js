@@ -6,6 +6,7 @@ import { drawStageLife } from '../districts/vibe-stage.js';
 import { drawFreelanceLife } from '../districts/freelance.js';
 import { drawGrinderLife } from '../districts/meat-grinder.js';
 import { drawCubesLife } from '../districts/cubes.js';
+import { drawSlotsLife } from '../districts/slot-machine.js';
 
 export default {
   id: 'city-life',
@@ -17,5 +18,6 @@ export default {
     drawFreelanceLife(d); // west edge 2 × 2: the freelance grind
     drawGrinderLife(d); // bx 0–2, by 7–8: the burnout meat grinder
     drawCubesLife(d); // bottom-left 3 × 3: the corporate cube farm
+    drawSlotsLife(d); // east of the farm, 2 × 3: the startup slot machine
   },
 };
