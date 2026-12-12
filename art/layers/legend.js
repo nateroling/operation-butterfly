@@ -37,13 +37,9 @@ export default {
     // the space to the right of the years left open for the end year.
     const width = (str) => str.length * 12 - 3;
     const ty = 24, gap = 9;
-    // Ink, with a 1 px white outline all round.
-    const outlined = (x, str) => {
-      for (const [dx, dy] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]) bigText(SS, x + dx, ty + dy, str, 'paper', 3);
-      bigText(SS, x, ty, str, 'ink', 3);
-    };
-    outlined(PATH.x0 - gap - width(NAME), NAME);
-    outlined(PATH.x1 + 1 + gap, YEARS);
+    // Light grey, like the path's stone, with a soft shadow on the meadow.
+    bigText(SS, PATH.x0 - gap - width(NAME), ty, NAME, 'paving3', 3, 'meadowBlade');
+    bigText(SS, PATH.x1 + 1 + gap, ty, YEARS, 'paving3', 3, 'meadowBlade');
 
     // The one walking in, the same size as everyone else in the source.
     const mid = Math.floor((PATH.x0 + PATH.x1) / 2);
