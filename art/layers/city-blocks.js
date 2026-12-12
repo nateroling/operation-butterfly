@@ -3,6 +3,7 @@
 import { drawOfficeFloor } from '../districts/open-office.js';
 import { drawBreadlinesFloor } from '../districts/breadlines.js';
 import { drawStageFloor } from '../districts/vibe-stage.js';
+import { drawFreelanceFloor } from '../districts/freelance.js';
 
 export default {
   id: 'city-blocks',
@@ -11,5 +12,6 @@ export default {
     drawOfficeFloor(d); // bottom-right 3 × 3: crowded open-plan office
     drawBreadlinesFloor(d); // top-left 3 × 3: the breadlines
     drawStageFloor(d); // top-right 3 × 3: the vibe coding keynote
+    drawFreelanceFloor(d); // west edge 2 × 2: the freelance grind
   },
 };

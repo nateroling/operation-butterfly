@@ -202,4 +202,22 @@ export const palette = {
   exitGreen: '#1FBF5A',
   spot: '#FFF3B8',
   spot2: '#E8D890',
+
+  // Freelance grind district (art/districts/freelance.js)
+  floorWood: '#9C7A52',
+  floorWood2: '#90704A',
+  floorWood3: '#A8865C',
+  floorSeam: '#7A5C3A',
+  mattress: '#D9D2C2',
+  blanket: '#6A7FA8',
+  blanket2: '#56698F',
+  cork: '#B88A55',
+  cork2: '#A07445',
+  ramen: '#E8C060',
+  stickyYellow: '#F4E04D',
+  stickyPink: '#F49AC1',
+  stickyBlue: '#8FD0F0',
+  stickyGreen: '#A8E07A',
+  redString: '#D0303A',
+  inkLine: '#8C8C96',
 };
