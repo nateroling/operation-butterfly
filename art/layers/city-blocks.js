@@ -19,7 +19,7 @@ import { drawGraveyardFloor } from '../districts/graveyard.js';
 import { drawLandfillFloor } from '../districts/landfill.js';
 import { drawJobFairFloor } from '../districts/job-fair.js';
 import { drawRooftopFloor } from '../districts/rooftop.js';
-import { drawMineFloor } from '../districts/data-mine.js';
+import { drawArenaFloor } from '../districts/arena.js';
 
 export default {
   id: 'city-blocks',
@@ -44,6 +44,6 @@ export default {
     drawLandfillFloor(d); // bottom centre, 4 × 2: the inbox landfill
     drawJobFairFloor(d); // west, 3 × 1: the job fair
     drawRooftopFloor(d); // east, 3 × 1: the thought-leadership rooftop
-    drawMineFloor(d); // south of the farm, 4 × 2: the data mine
+    drawArenaFloor(d); // below the legend, 4 × 2: the stack rank arena
   },
 };

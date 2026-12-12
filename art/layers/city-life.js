@@ -19,7 +19,7 @@ import { drawGraveyardLife } from '../districts/graveyard.js';
 import { drawLandfillLife } from '../districts/landfill.js';
 import { drawJobFairLife } from '../districts/job-fair.js';
 import { drawRooftopLife } from '../districts/rooftop.js';
-import { drawMineLife } from '../districts/data-mine.js';
+import { drawArenaLife } from '../districts/arena.js';
 import { drawStreetsLife } from '../districts/streets.js';
 
 export default {
@@ -45,7 +45,7 @@ export default {
     drawLandfillLife(d); // bottom centre, 4 × 2: the inbox landfill
     drawJobFairLife(d); // west, 3 × 1: the job fair
     drawRooftopLife(d); // east, 3 × 1: the thought-leadership rooftop
-    drawMineLife(d); // south of the farm, 4 × 2: the data mine
+    drawArenaLife(d); // below the legend, 4 × 2: the stack rank arena
     drawStreetsLife(d); // traffic and people in the streets between districts
   },
 };

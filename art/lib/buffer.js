@@ -7,7 +7,8 @@ export function createBuffer(w, h) {
 
 /**
  * Stack buffers bottom to top. A painted pixel (non-zero) in a later buffer
- * replaces whatever is below it. Alpha is treated as on/off for now.
+ * replaces whatever is below it; a partly transparent one (alpha < 255, e.g.
+ * the smog layer) is blended over it instead.
  */
 export function composite(buffers, w, h, background = 0) {
   const out = createBuffer(w, h);
@@ -15,7 +16,15 @@ export function composite(buffers, w, h, background = 0) {
   for (const b of buffers) {
     const src = b.data;
     const dst = out.data;
-    for (let i = 0; i < src.length; i++) if (src[i]) dst[i] = src[i];
+    for (let i = 0; i < src.length; i++) {
+      const v = src[i];
+      if (!v) continue;
+      const a = v & 255;
+      if (a === 255 || !dst[i]) { dst[i] = v | 255; continue; }
+      const u = dst[i], t = a / 255;
+      const ch = (s) => Math.round(((u >>> s) & 255) * (1 - t) + ((v >>> s) & 255) * t);
+      dst[i] = ((ch(24) << 24) | (ch(16) << 16) | (ch(8) << 8) | 255) >>> 0;
+    }
   }
   return out;
 }

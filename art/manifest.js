@@ -6,7 +6,8 @@ import cityLife from './layers/city-life.js';
 import plaza from './layers/plaza.js';
 import logo from './layers/logo.js';
 import sourceLife from './layers/source-life.js';
+import smog from './layers/smog.js';
 import details from './layers/details.js';
 import legend from './layers/legend.js';
 
-export const layers = [ground, cityBlocks, cityLife, plaza, logo, sourceLife, details, legend];
+export const layers = [ground, cityBlocks, cityLife, plaza, logo, sourceLife, smog, details, legend];

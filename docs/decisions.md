@@ -154,5 +154,20 @@
   were). The **inbox landfill** moved from under the centre to the bottom
   4 × 2 in their place and grew a second band of heaps.
 
+## 2026-12-12: smog, and the arena replaces the data mine
+
+- **Smog layer** (`art/layers/smog.js`, between source-life and details):
+  Nate wanted the outside sad and dead, the source alive and bright. It is a
+  layer of semi-transparent olive-grey pixels in drifting noise patches,
+  thicker toward the page edges, with grime specks; it fades in over 22 px
+  outside the source box (grown 6 px for tree canopies) and skips the
+  legend strip. To make it work, `composite()` in `art/lib/buffer.js` now
+  alpha-blends pixels whose alpha is below 255 (opaque pixels still
+  replace, so every other layer renders as before).
+- **The data mine is gone** (Nate didn't love it). Its 4 × 2 below the legend
+  is now the STACK RANK arena (`art/districts/arena.js`): a colosseum of
+  employees, a bell-curve scoreboard (10 PCT MUST GO), duels in the sand,
+  a PIP trapdoor, empty EXCEEDS plinth, the fleece-vest guy's thumbs down.
+
 ## Open questions
 

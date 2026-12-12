@@ -359,15 +359,15 @@ export const palette = {
   landfill: '#6E6450',
   landfill2: '#5E5644',
 
-  // Data mine (art/districts/data-mine.js)
-  terrace1: '#9A7A52',
-  terrace2: '#86683F',
-  terrace3: '#715632',
-  terrace4: '#5C4428',
-  pit: '#3A2C1C',
-  dataGlow: '#5FE8E0',
-  dataGlow2: '#2FB0B8',
-  rail: '#4A4A4E',
+  // Stack rank arena (art/districts/arena.js)
+  sand: '#C9B07A',
+  sand2: '#B99E66',
+  seatStone: '#8C8478',
+  seatStone2: '#7A7266',
+
+  // Smog over the city (art/layers/smog.js)
+  smog: '#6E6A52',
+  smog2: '#5A5644',
 
   // Gig hub, robot factory, pods, rooftop
   courierTeal: '#1FA88E',
