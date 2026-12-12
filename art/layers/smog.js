@@ -7,8 +7,12 @@
 //     necks, in the style of a flat-illustration sky), olive-grey, each with
 //     a darker shadow dropped below it onto the city.
 // It stays off the source, following its rounded logo outline (fading in
-// over the first pixels outside it).
-import { PAGE, sourceDist } from '../geometry.js';
+// over the first pixels outside it), and off the name strip's meadow.
+import { PAGE, CITY, sourceDist } from '../geometry.js';
+import { LEGEND } from './legend.js';
+
+// The name strip below the source, up over the old street to meet it.
+const LG = { ...LEGEND.box, y0: LEGEND.box.y0 - CITY.street };
 import { hash, rng } from '../lib/rng.js';
 
 const FADE = 10; // px of fade outside the source outline
@@ -84,7 +88,9 @@ export default {
     fillAll((x, y) => {
       const ds = Math.max(0, sourceDist(x + 0.5, y + 0.5) - 1); // follows the source's rounded outline
       if (ds === 0) return null;
-      const near = Math.min(1, ds / FADE); // the name strip below is city ground now: smog over it too
+      const dl = outside(x, y, LG);
+      if (dl === 0) return null;
+      const near = Math.min(1, ds / FADE, dl / 8); // and off the name strip's meadow
       const i = y * W + x;
       if (body[i]) {
         // Cloud body: flat and pale, a touch lighter on its top rows.
