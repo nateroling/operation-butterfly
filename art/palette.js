@@ -60,7 +60,22 @@ export const palette = {
   barnRed: '#D8143A',
   barnRedShade: '#A80F2E',
   barnRidge: '#7A0E24',
-  // The source (art/layers/farm-life.js): the red temple and the people working the farm
+  // The source: the red temple and its people (art/layers/logo.js, source-life.js)
+  // The source plaza (art/layers/plaza.js, logo.js, source-life.js)
+  paving: '#D3CAB8',
+  paving2: '#CABFAC',
+  paving3: '#DCD4C3',
+  pavingJoint: '#AFA592',
+  planter: '#8C7F6A',
+  chalk: '#F4F6F8',
+  chalkYellow: '#FFE98A',
+  chalkPink: '#FFB3C7',
+  duck: '#FFD23F',
+  duckBeak: '#F08A24',
+  bookRed: '#C8323C',
+  bookBlue: '#2F6DB5',
+  bookGreen: '#3C9A5A',
+  screen: '#EEF3F7',
   templeRedLight: '#EE2C50',
   templeRedDark: '#B8102F',
   templeShadow: '#8E0C27',

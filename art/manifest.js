@@ -3,12 +3,10 @@
 import ground from './layers/ground.js';
 import cityBlocks from './layers/city-blocks.js';
 import cityLife from './layers/city-life.js';
-import moat from './layers/moat.js';
-import wall from './layers/wall.js';
-import farmGrounds from './layers/farm-grounds.js';
-import fields from './layers/fields.js';
-import farmLife from './layers/farm-life.js';
+import plaza from './layers/plaza.js';
+import logo from './layers/logo.js';
+import sourceLife from './layers/source-life.js';
 import details from './layers/details.js';
 import legend from './layers/legend.js';
 
-export const layers = [ground, cityBlocks, cityLife, moat, wall, farmGrounds, fields, farmLife, details, legend];
+export const layers = [ground, cityBlocks, cityLife, plaza, logo, sourceLife, details, legend];

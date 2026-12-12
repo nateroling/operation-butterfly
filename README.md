@@ -24,21 +24,22 @@ together.
 
 The page is a **plan view, a pixel-art map seen from straight above**:
 
-- **The center is a calm, walled farm.** Its nine fields are laid out exactly
-  like the Source Allies logo: a 3 × 3 grid of rounded squares, with the outer
-  corners rounded top-left, top-right and bottom-left and square bottom-right.
-  The fields carry the logo's colors:
+- **The center is an open plaza, the source**, where people code, teach and
+  learn together outdoors. Its nine zones are laid out exactly like the Source
+  Allies logo: a 3 × 3 grid of rounded squares, with the outer corners rounded
+  top-left, top-right and bottom-left and square bottom-right. The zones carry
+  the logo's colors:
 
   | | left | middle | right |
   |---|---|---|---|
-  | **top** | cyan pond | blue flower rows | deep-blue pond (someone fishing) |
-  | **middle** | teal crop rows | **red temple** (the logo's red center: a two-tier red roof from above) | light-green rows with the darker diagonal swoosh |
-  | **bottom** | green pasture (sheep) | green-to-yellow-green wheat | olive-green orchard with a darker diagonal |
+  | **top** | cyan: whiteboard class | blue: pair-programming tables | deep blue: architecture chalked on the ground |
+  | **middle** | teal: hackathon table | **red temple** (the logo's red center: a two-tier red roof from above) | light green with the darker swoosh: mob programming, a giant rubber duck |
+  | **bottom** | green: reading circle | green-to-yellow-green: lightning talks on terraces | olive with a darker diagonal: mentor garden |
 
-  Dirt paths run between the fields, with farmers, chickens, trees on the
-  margins and a few people standing on the wall.
-- **A stone wall and a moat** follow the logo's outer silhouette.
-- **Outside the wall is chaos**: a city grid in the spirit of Bosch's *Garden
+  Paving runs between the zones and out to the streets, with planter trees
+  and benches. There is no wall and no moat: the source is open to the city,
+  and people walk in from every side.
+- **Outside is chaos**: a city grid in the spirit of Bosch's *Garden
   of Earthly Delights*, drawn as dense pixel art. Open-plan offices with the
   roofs taken off, glass meeting rooms packed with red-faced suits, robot
   yards, crowds of business guys, server rooms on fire, a giant coffee cup, a
@@ -95,13 +96,11 @@ Proposed stack, from bottom to top:
 | 1 | `ground` | Base terrain and asphalt, the city street grid, lane markings |
 | 2 | `city-blocks` | District floors and roofs: offices, meeting rooms, robot yards, plazas, server rooms, parking, giant objects |
 | 3 | `city-life` | People, suits, robots, cars, drones, fires and smoke |
-| 4 | `moat` | Water ring following the logo silhouette |
-| 5 | `wall` | Stone wall and its shadow, people on the wall |
-| 6 | `farm-grounds` | Grass margin, dirt paths, margin trees |
-| 7 | `fields` | The nine logo fields and their textures |
-| 8 | `farm-life` | Red temple, and people working together in every field (rowing, gardening, fishing, bucket chain, mob programming, shearing, hay cart, apple picking) |
-| 9 | `details` | Hidden references and small stories for the long look |
-| 10 | `legend` | Name and years, as a pixel-art cartouche |
+| 4 | `plaza` | The source's open plaza: irregular paving out to the streets, planter trees, benches. No wall, no moat |
+| 5 | `logo` | The nine logo zones in the logo's colors, and the red temple roof at the centre |
+| 6 | `source-life` | Coding, teaching and learning outdoors: whiteboard class, pair tables, chalk diagrams, hackathon, temple steps, mob programming and a rubber duck, reading circle, lightning talks, mentor garden |
+| 7 | `details` | Hidden references and small stories for the long look |
+| 8 | `legend` | Name and years, as a pixel-art cartouche |
 
 Layers may be split, merged or reordered as the work evolves. The layer list
 lives in one manifest, so the viewer and the exporter always agree on the
@@ -113,7 +112,7 @@ Principles:
   same code always produces the same pixels.
 - **Shared palette:** one palette file. Layers use named colors, not loose hex
   values.
-- **Shared geometry:** farm, wall and moat dimensions come from one module, so
+- **Shared geometry:** the plaza and logo grid dimensions come from one module, so
   layers stay aligned.
 - **No build step if possible:** plain ES modules that run directly in the
   browser and in Node, so GitHub Pages can serve the repo as-is.
@@ -139,7 +138,7 @@ viewer/             viewer UI code
 art/
   manifest.js       ordered list of layers
   palette.js        named colors
-  geometry.js       page size, farm/wall/moat dimensions, logo grid
+  geometry.js       page size, city grid, plaza and logo grid
   lib/              raster buffer, seeded RNG, drawing primitives, sprites
   layers/           one module per layer (ground.js, fields.js, ...)
 scripts/export.js   Node script: render to PNG at ×3
@@ -195,8 +194,8 @@ Editing happens in a dedicated Claude project, one focused session at a time:
 - [x] Bare viewer (show/hide, solo, zoom, export)
 - [ ] Turn on GitHub Pages
 - [ ] Viewer extras: pan, pixel grid, build-up scrubber, layer highlight
-- [x] Layers 1, 4–7 as first ports from the prototype (ground, moat, wall, farm grounds, fields)
-- [ ] Layers 2, 3, 8, 9, 10 (city blocks, city life, farm life, details, legend)
+- [x] Layers 1, 4–6 (ground, plaza, logo, source life); the first farm, wall and moat were dropped on 2026-12-12
+- [ ] Layers 2, 3, 7, 8 (city blocks, city life, details, legend)
 - [ ] Export at 300 dpi and proof print
 - [ ] Send to the organizer by Dec 31, 2026
 
