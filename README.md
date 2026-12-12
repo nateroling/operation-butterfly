@@ -32,7 +32,7 @@ The page is a **plan view, a pixel-art map seen from straight above**:
   | | left | middle | right |
   |---|---|---|---|
   | **top** | cyan pond | blue flower rows | deep-blue pond (someone fishing) |
-  | **middle** | teal crop rows | **red barn** (the logo's red center) | light-green rows with the darker diagonal swoosh |
+  | **middle** | teal crop rows | **red temple** (the logo's red center: a two-tier red roof from above) | light-green rows with the darker diagonal swoosh |
   | **bottom** | green pasture (sheep) | green-to-yellow-green wheat | olive-green orchard with a darker diagonal |
 
   Dirt paths run between the fields, with farmers, chickens, trees on the
@@ -99,7 +99,7 @@ Proposed stack, from bottom to top:
 | 5 | `wall` | Stone wall and its shadow, people on the wall |
 | 6 | `farm-grounds` | Grass margin, dirt paths, margin trees |
 | 7 | `fields` | The nine logo fields and their textures |
-| 8 | `farm-life` | Barn, silo, sheep, orchard, boat, farmers, chickens |
+| 8 | `farm-life` | Red temple, and people working together in every field (rowing, gardening, fishing, bucket chain, mob programming, shearing, hay cart, apple picking) |
 | 9 | `details` | Hidden references and small stories for the long look |
 | 10 | `legend` | Name and years, as a pixel-art cartouche |
 
