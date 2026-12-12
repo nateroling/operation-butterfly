@@ -8,6 +8,7 @@ import { shade } from '../lib/color.js';
 import { hash } from '../lib/rng.js';
 import { person } from '../districts/figures.js';
 import { blockFrame, bigText } from '../districts/frame.js';
+import { CITY } from '../geometry.js';
 import { bigTree } from './source-life.js';
 
 export const LEGEND = blockFrame(3, 8, 4, 1);
@@ -23,11 +24,12 @@ export default {
     // Bright and cheery, like the source above it: lawn with flowerbeds
     // along the edges, and a paved path up the middle.
     const FLOWERS = ['heart', 'duck', 'chalkPink', 'paper', 'flowerBlue2', 'templeRedLight'];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    // The lawn runs up over the street (y −14..−1) to meet the source: no road between them.
+    for (let y = -CITY.street; y < H; y++) for (let x = 0; x < W; x++) {
       const onPath = x >= PATH.x0 && x <= PATH.x1 && y < 36;
       const X = X0 + x, Y = Y0 + y;
       if (onPath) { P(x, y, y % 6 === 0 || (x - PATH.x0) % 8 === 0 ? 'pavingJoint' : 'paving3'); continue; }
-      const edge = x < 4 || y < 4 || x >= W - 4 || y >= H - 4;
+      const edge = x < 4 || x >= W - 4 || y >= H - 4;
       if (edge && hash(X >> 1, Y >> 1, 3502) < 0.6) P(x, y, hash(X, Y, 3503) < 0.45 ? FLOWERS[Math.floor(hash(X, Y, 3504) * FLOWERS.length)] : 'flowerLeaf');
       else P(x, y, hash(X, Y, 3505) < 0.03 ? 'treeLight' : ['grass', 'grass2', 'grass3'][Math.floor(hash(X, Y, 43) * 3)]);
     }

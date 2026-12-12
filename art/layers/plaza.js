@@ -62,7 +62,7 @@ export default {
       } else {
         const q = hash(x, y, 63);
         // Lawn, with flowerbeds in the outer margin.
-        const edgeBand = u < 3 || v < 3 || u >= N - 3 || v >= N - 3;
+        const edgeBand = u < 3 || v < 3 || u >= N - 3; // no flowerbed along the south edge: it runs straight into the name lawn
         if (edgeBand && hash(Math.floor(x / 3), Math.floor(y / 3), 64) < 0.55) P(x, y, q < 0.45 ? pick(FLOWERS, hash(x, y, 65)) : 'flowerLeaf');
         else P(x, y, q < 0.03 ? 'treeLight' : pick(['grass', 'grass2', 'grass3'], hash(x, y, 43)));
       }
