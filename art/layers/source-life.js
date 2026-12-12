@@ -278,7 +278,7 @@ function arrivals(d, r) {
  * A big tree from above: a shadow cast down-right, then a lumpy canopy of
  * overlapping lobes, lit from the top left. `bloom` scatters blossom.
  */
-function bigTree({ Ci, P }, x, y, rad, salt, bloom = false) {
+export function bigTree({ Ci, P }, x, y, rad, salt, bloom = false) {
   Ci(x + 3, y + 4, rad, 'treeShade');
   const lobes = 7;
   const pts = [];
@@ -303,23 +303,21 @@ const Z = (k, u, v) => [ZONES[k].x + u, ZONES[k].y + v];
 
 /** [x, y, radius, bloom] on the page. */
 export const TREES = [
-  // Where the paths between the zones cross: the biggest ones.
-  [...cross(1, 1), 13, true], [...cross(2, 1), 13], [...cross(1, 2), 13], [...cross(2, 2), 13, true],
-  // In the rounded outer corners of the logo.
-  [PLAZA.x + 14, PLAZA.y + 14, 13], [PLAZA.x + PLAZA.size - 15, PLAZA.y + 14, 13, true], [PLAZA.x + 14, PLAZA.y + PLAZA.size - 15, 13],
-  // Along the edges, between the benches and the entrances.
-  [PLAZA.x + 6, PLAZA.y + 110, 8], [PLAZA.x + 6, PLAZA.y + 214, 8, true],
-  [PLAZA.x + PLAZA.size - 7, PLAZA.y + 110, 8, true], [PLAZA.x + PLAZA.size - 7, PLAZA.y + 214, 8],
-  [PLAZA.x + 110, PLAZA.y + 6, 8], [PLAZA.x + 214, PLAZA.y + 6, 8, true],
-  [PLAZA.x + 110, PLAZA.y + PLAZA.size - 7, 8, true], [PLAZA.x + 214, PLAZA.y + PLAZA.size - 7, 8],
-  [PLAZA.x + PLAZA.size - 8, PLAZA.y + PLAZA.size - 8, 7],
-  // Inside the zones, where the scenes leave room.
-  Z(0, 80, 78).concat([9]), Z(0, 8, 76).concat([8, true]),
-  Z(3, 76, 40).concat([11]), Z(3, 78, 70).concat([8, true]),
-  Z(2, 80, 76).concat([9, true]), Z(5, 80, 12).concat([9]),
-  Z(6, 44, 38).concat([9, true]), Z(6, 80, 14).concat([8]),
+  // Where the paths between the zones cross: sized to sit in the crossing, so
+  // the zones' corners stay clear and the logo keeps its shape.
+  [...cross(1, 1), 7, true], [...cross(2, 1), 7], [...cross(1, 2), 7], [...cross(2, 2), 7, true],
+  // Along the edges, in the margin, between the benches and the entrances.
+  [PLAZA.x + 6, PLAZA.y + 110, 6], [PLAZA.x + 6, PLAZA.y + 214, 6, true],
+  [PLAZA.x + PLAZA.size - 7, PLAZA.y + 110, 6, true], [PLAZA.x + PLAZA.size - 7, PLAZA.y + 214, 6],
+  [PLAZA.x + 110, PLAZA.y + 6, 6], [PLAZA.x + 214, PLAZA.y + 6, 6, true],
+  [PLAZA.x + 110, PLAZA.y + PLAZA.size - 7, 6, true], [PLAZA.x + 214, PLAZA.y + PLAZA.size - 7, 6],
+  // Inside the zones, where the scenes leave room, clear of the zone edges.
+  Z(0, 74, 72).concat([9]), Z(0, 14, 72).concat([8, true]),
+  Z(3, 72, 42).concat([10]), Z(3, 74, 70).concat([7, true]),
+  Z(2, 72, 72).concat([8, true]), Z(5, 74, 16).concat([8]),
+  Z(6, 44, 38).concat([9, true]), Z(6, 72, 16).concat([8]),
   // The mentor garden is mostly shade.
-  Z(8, 10, 40).concat([10]), Z(8, 72, 12).concat([11, true]), Z(8, 76, 76).concat([10]), Z(8, 30, 74).concat([10, true]),
+  Z(8, 14, 40).concat([9]), Z(8, 72, 16).concat([10, true]), Z(8, 70, 72).concat([10]), Z(8, 30, 72).concat([9, true]),
 ];
 
 const SCENES = [whiteboardClass, pairTables, chalkDiagrams, hackathon, templeSteps, mobAndDuck, readingCircle, lightningTalks, mentorGarden];
