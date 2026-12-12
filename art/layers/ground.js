@@ -13,9 +13,9 @@ const WALK = 3; // sidewalk width, including the curb
 
 /** Zebra crossings: the centre's four entrances, plus a scatter of intersections. */
 export const CROSSINGS = [
-  { axis: 'h', y: 4 * B, x0: 410, x1: 443 }, // north entrance, across the street at y 336
-  { axis: 'v', x: 3 * B, y0: 494, y1: 527 }, // west entrance, x 252
-  { axis: 'v', x: 7 * B, y0: 494, y1: 527 }, // east entrance, x 588
+  { axis: 'h', y: 4 * B, x0: 410, x1: 443, walkIn: 'down' }, // north entrance, across the street at y 336
+  { axis: 'v', x: 3 * B, y0: 494, y1: 527, walkIn: 'right' }, // west entrance, x 252
+  { axis: 'v', x: 7 * B, y0: 494, y1: 527, walkIn: 'left' }, // east entrance, x 588
 ];
 for (let by = 1; by < 13; by++) for (let bx = 1; bx < 10; bx++) {
   const x = bx * B, y = by * B;

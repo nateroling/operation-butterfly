@@ -20,11 +20,12 @@ const KEEP_OUT = [
   [630, 584, 700, 604], // casino door
 ];
 // Every district, as block rectangles [bx, by, bw, bh]: streets inside a
-// district are built over, so nothing drives there.
+// district are built over, so nothing drives there. [3, 7.9, 4, 0.2] is the
+// lawn that replaced the street between the source and the name plaza.
 const DISTRICTS = [
   [0, 0, 3, 3], [3, 0, 4, 2], [7, 0, 3, 3], [3, 2, 4, 1], [0, 3, 3, 1], [3, 3, 4, 1], [7, 3, 3, 1],
   [0, 4, 2, 2], [2, 4, 1, 3], [3, 4, 4, 4], [7, 4, 2, 3], [9, 4, 1, 5], [0, 6, 2, 1], [0, 7, 3, 2],
-  [7, 7, 2, 2], [3, 8, 4, 1], [0, 9, 3, 1], [3, 9, 4, 2], [7, 9, 3, 1], [0, 10, 3, 3], [3, 11, 4, 2], [7, 10, 3, 3],
+  [7, 7, 2, 2], [3, 8, 4, 1], [3, 7.9, 4, 0.2], [0, 9, 3, 1], [3, 9, 4, 2], [7, 9, 3, 1], [0, 10, 3, 3], [3, 11, 4, 2], [7, 10, 3, 3],
 ].map(([bx, by, bw, bh]) => [bx * B + ST, by * B + ST, (bx + bw) * B, (by + bh) * B]);
 const hit = (list, x0, y0, x1, y1) => list.some(([a, b, c, d]) => x0 < c && x1 > a && y0 < d && y1 > b);
 const crossBoxes = CROSSINGS.map((c) => (c.axis === 'h' ? [c.x0 - 2, c.y, c.x1 + 2, c.y + ST] : [c.x, c.y0 - 2, c.x + ST, c.y1 + 2]));
@@ -58,10 +59,9 @@ export function drawStreetsLife(d) {
     });
   }
 
-  // People on the crossings. The first four are the centre's entrances:
-  // two walking in through each.
+  // People on the crossings. At the centre's entrances (walkIn), two walk in.
   CROSSINGS.forEach((c, k) => {
-    const entrance = k < 4;
+    const entrance = Boolean(c.walkIn);
     if (!entrance && hash(k, 1, 3620) > 0.5) return;
     const box = c.axis === 'h' ? [c.x0, c.y + 1, c.x1, c.y + ST - 1] : [c.x + 1, c.y0, c.x + ST - 1, c.y1];
     if (hit(DISTRICTS, ...box) || hit(KEEP_OUT, ...box)) return;
@@ -71,10 +71,10 @@ export function drawStreetsLife(d) {
       if (entrance) p.f = p.k; // calm on the way in
       if (c.axis === 'h') {
         const x = c.x0 + (entrance ? 6 + i * 14 : 0);
-        person(P, x, c.y + ROAD + 1, k === 0 ? 'down' : 'up', p, 'stand');
+        person(P, x, c.y + ROAD + 1, c.walkIn || (k % 2 ? 'down' : 'up'), p, 'stand');
       } else {
         const y = c.y0 + (entrance ? 6 + i * 14 : 0);
-        person(P, c.x + ROAD, y, k === 2 ? 'right' : 'left', p, 'stand');
+        person(P, c.x + ROAD, y, c.walkIn || (k % 2 ? 'right' : 'left'), p, 'stand');
       }
     }
   });
