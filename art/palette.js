@@ -220,4 +220,19 @@ export const palette = {
   stickyGreen: '#A8E07A',
   redString: '#D0303A',
   inkLine: '#8C8C96',
+
+  // Burnout meat grinder district (art/districts/meat-grinder.js)
+  factory: '#5B6066',
+  factory2: '#555A60',
+  factory3: '#62676D',
+  hazard: '#E8BE2A',
+  grate: '#6F767E',
+  grinderDark: '#3A3F45',
+  gold: '#F2C744',
+  goldDark: '#B88A1E',
+  ash: '#B9B7AE',
+  ash2: '#8F8D86',
+  rug: '#7FA87A',
+  rug2: '#739C6E',
+  beanbag: '#C9583A',
 };
