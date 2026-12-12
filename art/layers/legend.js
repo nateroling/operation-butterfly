@@ -46,11 +46,12 @@ export default {
       P(x, y, edge < 0.9 ? 'pavingJoint' : ['paving', 'paving', 'paving2', 'paving3'][Math.floor(hash(id, 3, 62) * 4)]);
     }
 
-    // The name to the left of the path, the years to the right.
+    // The name hugs the path from the left, the years from the right, with
+    // the space to the right of the years left open for the end year.
     const width = (str) => str.length * 12 - 3;
-    const ty = 24;
-    bigText(SS, Math.floor((PATH.x0 - width(NAME)) / 2), ty, NAME, 'paper', 3, 'ink');
-    bigText(SS, PATH.x1 + 1 + Math.floor((W - PATH.x1 - 1 - width(YEARS)) / 2), ty, YEARS, 'paper', 3, 'ink');
+    const ty = 24, gap = 9;
+    bigText(SS, PATH.x0 - gap - width(NAME), ty, NAME, 'paper', 3, 'ink');
+    bigText(SS, PATH.x1 + 1 + gap, ty, YEARS, 'paper', 3, 'ink');
 
     // The one walking in, the same size as everyone else in the source.
     const mid = Math.floor((PATH.x0 + PATH.x1) / 2);
