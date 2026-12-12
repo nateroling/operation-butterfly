@@ -214,11 +214,11 @@ function readingCircle(d, r) {
   // A stack of books in the middle to share.
   R(cx - 4, cy - 2, 8, 2, 'bookBlue'); R(cx - 3, cy, 7, 2, 'bookRed'); R(cx - 4, cy + 2, 8, 2, 'bookGreen');
   // The book cart, and the person running it.
-  R(8, 72, 26, 10, 'timberDark');
-  for (let i = 0; i < 12; i++) R(9 + i * 2, 73, 2, 8, pick(['bookRed', 'bookBlue', 'bookGreen', 'duck', 'paper'], hash(i, 7, 94)));
-  R(8, 82, 2, 2, 'ink'); R(32, 82, 2, 2, 'ink');
-  who(P, 38, 72, 'left', look(r), HOLD);
-  who(P, 62, 74, 'down', look(r, { S: 'hay', s: 'hayDark' }), BOOK); // a kid, off with a book
+  R(20, 72, 26, 10, 'timberDark');
+  for (let i = 0; i < 12; i++) R(21 + i * 2, 73, 2, 8, pick(['bookRed', 'bookBlue', 'bookGreen', 'duck', 'paper'], hash(i, 7, 94)));
+  R(20, 82, 2, 2, 'ink'); R(44, 82, 2, 2, 'ink');
+  who(P, 48, 72, 'left', look(r), HOLD);
+  who(P, 70, 74, 'down', look(r, { S: 'hay', s: 'hayDark' }), BOOK); // a kid, off with a book
 }
 
 function lightningTalks(d, r) {

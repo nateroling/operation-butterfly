@@ -35,10 +35,12 @@ export const LOGO = { x: PLAZA.x + MARGIN, y: PLAZA.y + MARGIN, size: LOGO_SIZE 
 export const CENTER = { x: LOGO.x + Math.floor(LOGO_SIZE / 2), y: LOGO.y + Math.floor(LOGO_SIZE / 2) };
 
 /**
- * Zone corner radius. Every zone is shaped like the logo's squares: top-left,
- * top-right and bottom-left rounded with a big radius, bottom-right square.
+ * Zone corner radii, matched to the real logo. The logo's outer silhouette
+ * has three big rounded corners (top-left, top-right, bottom-left) and a
+ * square bottom-right; every other corner on the silhouette is square, and
+ * every corner facing a gap between zones has a small radius.
  */
-export const ZONE_RADIUS = 30;
+export const ZONE_RADIUS = { outer: 50, inner: 13 };
 
 /**
  * The nine zones in logo order (row-major, top-left first), each an outdoor
@@ -52,6 +54,13 @@ export const ZONE_NAMES = [
 
 export const ZONES = ZONE_NAMES.map((name, k) => {
   const i = k % 3, j = Math.floor(k / 3);
-  const R = ZONE_RADIUS;
-  return { k, name, x: LOGO.x + i * PITCH, y: LOGO.y + j * PITCH, size: CELL, radii: [R, R, R, 0] };
+  const { outer, inner } = ZONE_RADIUS;
+  // Corners in inRR order: top-left, top-right, bottom-left, bottom-right.
+  const radii = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([right, bottom]) => {
+    const onX = right ? i === 2 : i === 0, onY = bottom ? j === 2 : j === 0;
+    if (onX && onY) return right && bottom ? 0 : outer; // a silhouette corner
+    if (onX || onY) return 0; // along the silhouette's straight edge
+    return inner; // facing a gap
+  });
+  return { k, name, x: LOGO.x + i * PITCH, y: LOGO.y + j * PITCH, size: CELL, radii };
 });

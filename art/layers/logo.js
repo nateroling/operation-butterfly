@@ -63,10 +63,6 @@ function temple({ P, inRR, Ci }, ox, oy, radii) {
     P(ox + x, oy + y, col);
   }
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    if (sx > 0 && sy > 0) { // the one square corner gets an upturned gold eave tip
-      const ex = Math.round(c + sx * (outer - 3)), ey = Math.round(c + sy * (outer - 3));
-      P(ox + ex, oy + ey, 'gold'); P(ox + ex + sx, oy + ey + sy, 'goldDark'); P(ox + ex - sx, oy + ey - sy, 'gold');
-    }
     const ux = Math.round(c + sx * upper), uy = Math.round(c + sy * upper);
     P(ox + ux, oy + uy, 'gold'); P(ox + ux + sx, oy + uy + sy, 'goldDark');
   }

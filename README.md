@@ -26,8 +26,10 @@ The page is a **plan view, a pixel-art map seen from straight above**:
 
 - **The center is an open plaza, the source**, where people code, teach and
   learn together outdoors. Its nine zones are laid out exactly like the Source
-  Allies logo: a 3 × 3 grid of squares, each rounded with a big radius at
-  top-left, top-right and bottom-left and square at bottom-right. The zones carry
+  Allies logo: a 3 × 3 grid of squares whose outer silhouette has big rounded
+  corners top-left, top-right and bottom-left and a square bottom-right; the
+  other silhouette corners are square, and every corner facing a gap has a
+  small radius (the red centre is rounded on all four). The zones carry
   the logo's colors:
 
   | | left | middle | right |
