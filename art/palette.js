@@ -281,6 +281,92 @@ export const palette = {
   cabinet: '#8E949A',
   cabinetDark: '#6B7177',
 
+  // Shared by the districts that fill out the city (art/districts/frame.js and friends)
+  carRed: '#C23A30',
+  carBlue: '#3A6EC2',
+  carWhite: '#E6E6E0',
+  carBlack: '#25282E',
+  carSilver: '#A8AEB4',
+  carYellow: '#E8C040',
+  carGreen: '#3E8A5A',
+  windshield: '#6E8FA8',
+  gravel: '#9A958C',
+  gravel2: '#8B867D',
+  plaza: '#B8B0A2',
+  plaza2: '#ACA496',
+
+  // The cloud: data center on fire (art/districts/cloud.js)
+  raisedFloor: '#A3ABB2',
+  raisedFloor2: '#959DA4',
+  rack: '#1E2228',
+  rackFace: '#2E343C',
+  ledGreen: '#5DE06A',
+  ledAmber: '#F0A830',
+  fanBlade: '#B9C2CA',
+  fanDark: '#5E6870',
+  foam: '#E8EEF2',
+
+  // Giant phone shrine (art/districts/phone-shrine.js)
+  phoneBezel: '#15171B',
+  phoneScreen: '#22304E',
+  phoneScreen2: '#2E4170',
+  notifRed: '#E8382E',
+  candle: '#F6E7B0',
+
+  // Meeting rooms (art/districts/meetings.js)
+  meetFloor: '#C9C6BE',
+  meetFloor2: '#C0BDB4',
+  glassEdge: '#6FA8BE',
+  meetTable: '#6E4A2E',
+
+  // Café (art/districts/cafe.js)
+  coffee: '#5A3218',
+  coffee2: '#7A4A26',
+  latte: '#EAD8B8',
+  cupWhite: '#F2F0EA',
+  cafeTile: '#2E3A34',
+  cafeTile2: '#34423B',
+
+  // Startup graveyard (art/districts/graveyard.js)
+  grassDead: '#8E8E58',
+  grassDead2: '#7E7E4B',
+  tomb: '#B0AFA8',
+  tombDark: '#73726C',
+  soil: '#5E4430',
+  soil2: '#4E3826',
+
+  // Inbox landfill (art/districts/landfill.js)
+  envelope: '#F2EEE4',
+  envelopeLine: '#B5AD9C',
+  landfill: '#6E6450',
+  landfill2: '#5E5644',
+
+  // Data mine (art/districts/data-mine.js)
+  terrace1: '#9A7A52',
+  terrace2: '#86683F',
+  terrace3: '#715632',
+  terrace4: '#5C4428',
+  pit: '#3A2C1C',
+  dataGlow: '#5FE8E0',
+  dataGlow2: '#2FB0B8',
+  rail: '#4A4A4E',
+
+  // Work from home (art/districts/wfh.js)
+  lawn: '#5FA84E',
+  lawn2: '#579C47',
+  pool: '#4FB8E0',
+  poolDeep: '#3A9ACB',
+  tile: '#D8D4CA',
+  sofa: '#7A5A8E',
+
+  // Gig hub, robot factory, pods, rooftop
+  courierTeal: '#1FA88E',
+  courierOrange: '#F07A20',
+  podShell: '#E4E1DA',
+  podFelt: '#4A6E7A',
+  roofTar: '#55585C',
+  roofTar2: '#4D5054',
+
   // Startup slot machine district (art/districts/slot-machine.js)
   casinoRed: '#7A1426',
   casinoRed2: '#861A2E',

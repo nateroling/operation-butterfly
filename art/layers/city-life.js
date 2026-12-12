@@ -7,6 +7,14 @@ import { drawFreelanceLife } from '../districts/freelance.js';
 import { drawGrinderLife } from '../districts/meat-grinder.js';
 import { drawCubesLife } from '../districts/cubes.js';
 import { drawSlotsLife } from '../districts/slot-machine.js';
+import { drawCloudLife } from '../districts/cloud.js';
+import { drawMeetingsLife } from '../districts/meetings.js';
+import { drawShrineLife } from '../districts/phone-shrine.js';
+import { drawParkingLife } from '../districts/rto-parking.js';
+import { drawGigLife } from '../districts/gig-hub.js';
+import { drawCafeLife } from '../districts/cafe.js';
+import { drawPodsLife } from '../districts/pods.js';
+import { drawFactoryLife } from '../districts/robot-factory.js';
 
 export default {
   id: 'city-life',
@@ -19,5 +27,13 @@ export default {
     drawGrinderLife(d); // bx 0–2, by 7–8: the burnout meat grinder
     drawCubesLife(d); // bottom-left 3 × 3: the corporate cube farm
     drawSlotsLife(d); // east of the farm, 2 × 3: the startup slot machine
+    drawCloudLife(d); // north of the farm, 4 × 2: the cloud, on fire
+    drawMeetingsLife(d); // north-east of the farm, 2 × 2: the meeting rooms
+    drawShrineLife(d); // north-west of the farm, 2 × 2: the phone shrine
+    drawParkingLife(d); // west, 3 × 1 under the breadlines: return-to-office parking
+    drawGigLife(d); // east, 3 × 1 under the keynote: the gig hub
+    drawCafeLife(d); // west of the farm, 1 × 3: the café queue
+    drawPodsLife(d); // west edge, 2 × 1: the quiet pods
+    drawFactoryLife(d); // east edge, 1 × 5: the robot factory
   },
 };
