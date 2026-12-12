@@ -65,7 +65,7 @@ export default {
   draw({ P, R }) {
     for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       const x = X0 + u, y = Y0 + v;
-      const sd = sourceDist(x + 0.5, y + 0.5);
+      const sd = sourceDist(x, y); // pixel corners, so the last row and column stay inside
       if (sd > 0) { P(x, y, deadGround(x, y)); continue; } // outside the curve: the city
       // A border of flowerbeds just inside the outline, except along the
       // south edge, which runs straight into the name lawn.

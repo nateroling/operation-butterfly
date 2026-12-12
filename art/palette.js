@@ -65,6 +65,12 @@ export const palette = {
   treeShade: '#2A5A2A',
   treeMid: '#4BAA44',
   blossom: '#FFC2D6',
+  // The name park (art/layers/legend.js): a touch darker and less saturated than the source
+  parkGrass: '#5F9152',
+  parkGrass2: '#59894D',
+  parkGrass3: '#659858',
+  parkGrassSpeck: '#77A468',
+  parkFlowerLeaf: '#3F6B3E',
   paving: '#BFC4C9',
   paving2: '#B4BAC0',
   paving3: '#C9CED3',

@@ -278,8 +278,10 @@ function arrivals(d, r) {
  * A big tree from above: a shadow cast down-right, then a lumpy canopy of
  * overlapping lobes, lit from the top left. `bloom` scatters blossom.
  */
-export function bigTree({ Ci, P }, x, y, rad, salt, bloom = false) {
-  Ci(x + 3, y + 4, rad, 'treeShade');
+const SOURCE_TREE = { shade: 'treeShade', dark: 'treeDark', base: 'tree', mid: 'treeMid', light: 'treeLight', bloom: 'blossom' };
+
+export function bigTree({ Ci, P }, x, y, rad, salt, bloom = false, tone = SOURCE_TREE) {
+  Ci(x + 3, y + 4, rad, tone.shade);
   const lobes = 7;
   const pts = [];
   for (let i = 0; i < lobes; i++) {
@@ -287,14 +289,14 @@ export function bigTree({ Ci, P }, x, y, rad, salt, bloom = false) {
     const d = rad * 0.5;
     pts.push([Math.round(x + Math.cos(a) * d), Math.round(y + Math.sin(a) * d), Math.round(rad * (0.5 + hash(salt, i, 96) * 0.15))]);
   }
-  for (const [px, py, pr] of pts) Ci(px + 1, py + 1, pr, 'treeDark');
-  for (const [px, py, pr] of pts) Ci(px, py, pr - 1, 'tree');
-  Ci(x, y, Math.round(rad * 0.55), 'tree');
-  for (const [px, py, pr] of pts) if (px <= x && py <= y) Ci(px - 1, py - 1, Math.max(1, Math.round(pr * 0.45)), 'treeMid');
-  Ci(x - Math.round(rad * 0.35), y - Math.round(rad * 0.35), Math.max(1, Math.round(rad * 0.2)), 'treeLight');
+  for (const [px, py, pr] of pts) Ci(px + 1, py + 1, pr, tone.dark);
+  for (const [px, py, pr] of pts) Ci(px, py, pr - 1, tone.base);
+  Ci(x, y, Math.round(rad * 0.55), tone.base);
+  for (const [px, py, pr] of pts) if (px <= x && py <= y) Ci(px - 1, py - 1, Math.max(1, Math.round(pr * 0.45)), tone.mid);
+  Ci(x - Math.round(rad * 0.35), y - Math.round(rad * 0.35), Math.max(1, Math.round(rad * 0.2)), tone.light);
   if (bloom) for (let i = 0; i < rad * 2; i++) {
     const a = hash(salt, i, 97) * Math.PI * 2, r = hash(salt, i, 98) * rad * 0.9;
-    P(x + Math.cos(a) * r, y + Math.sin(a) * r, 'blossom');
+    P(x + Math.cos(a) * r, y + Math.sin(a) * r, tone.bloom);
   }
 }
 
