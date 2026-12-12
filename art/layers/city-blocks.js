@@ -5,6 +5,7 @@ import { drawBreadlinesFloor } from '../districts/breadlines.js';
 import { drawStageFloor } from '../districts/vibe-stage.js';
 import { drawFreelanceFloor } from '../districts/freelance.js';
 import { drawGrinderFloor } from '../districts/meat-grinder.js';
+import { drawCubesFloor } from '../districts/cubes.js';
 
 export default {
   id: 'city-blocks',
@@ -15,5 +16,6 @@ export default {
     drawStageFloor(d); // top-right 3 × 3: the vibe coding keynote
     drawFreelanceFloor(d); // west edge 2 × 2: the freelance grind
     drawGrinderFloor(d); // bx 0–2, by 7–8: the burnout meat grinder
+    drawCubesFloor(d); // bottom-left 3 × 3: the corporate cube farm
   },
 };

@@ -5,6 +5,7 @@ import { drawBreadlinesLife } from '../districts/breadlines.js';
 import { drawStageLife } from '../districts/vibe-stage.js';
 import { drawFreelanceLife } from '../districts/freelance.js';
 import { drawGrinderLife } from '../districts/meat-grinder.js';
+import { drawCubesLife } from '../districts/cubes.js';
 
 export default {
   id: 'city-life',
@@ -15,5 +16,6 @@ export default {
     drawStageLife(d); // top-right 3 × 3: the vibe coding keynote
     drawFreelanceLife(d); // west edge 2 × 2: the freelance grind
     drawGrinderLife(d); // bx 0–2, by 7–8: the burnout meat grinder
+    drawCubesLife(d); // bottom-left 3 × 3: the corporate cube farm
   },
 };

@@ -90,6 +90,21 @@
 - `robot()` moved from breadlines.js to figures.js so districts share it
   (breadlines renders pixel-identical).
 
+## 2026-12-12: corporate cubes district
+
+- **The cube farm fills the bottom-left 3 × 3 blocks** (blocks 0–2 across,
+  10–12 down), `art/districts/cubes.js`. Built to read as the quiet, lonely
+  opposite of the open-plan office: a taupe carpet and mauve fabric
+  partitions (new `cube*` colors), 60 cubes in three pods, one person and
+  one beige CRT per cube.
+- Stories: a skeleton still at its desk (BRB), a 20-year party with one
+  guest, a row of robot NEW HIRES, emptied cubes and their chairs stacked by
+  the door, a hoarder, a sleeper, the one cube that is an actual farm.
+  Security walks someone out down the main aisle while the neighbours
+  prairie-dog over the partitions; a sweating line outside HR (boxes
+  pre-stacked); suits planning REORG 4.0; the fleece-vest guy putting in
+  the corner office.
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?
