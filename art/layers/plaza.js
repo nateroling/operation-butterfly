@@ -1,14 +1,15 @@
-// Layer 4: plaza. The source's ground: an open square of warm paving that
-// fills the whole 4 × 4 block area out to the streets, with no wall and no
-// moat. Flagstones are irregular (jittered cells, not a grid), trees stand in
-// round planters where the logo's paths cross and along the edges, and
-// benches face in.
-import { PLAZA, LOGO, PITCH, CELL, GAP } from '../geometry.js';
+// Layer 4: plaza. The source's ground: an open park filling the whole 4 × 4
+// block area out to the streets, with no wall and no moat. Lawn everywhere,
+// flowerbeds along the edges, and paths of irregular flagstones (jittered
+// cells, not a grid): a ring path round the logo, paths between the zones,
+// and an entrance path in from the middle of each side, lined up with the
+// crosswalks. The big trees are drawn on top of everything, in source-life.
+import { PLAZA, LOGO, PITCH, CELL, GAP, MARGIN } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
-const STONE = 7; // mean flagstone size
+const STONE = 6; // mean flagstone size
 
-/** Nearest and second-nearest jittered cell centres to (x, y). */
+/** Distance to the edge between the nearest two jittered cell centres, and the nearest's id. */
 function stones(x, y) {
   const cx = Math.floor(x / STONE), cy = Math.floor(y / STONE);
   let d1 = 1e9, d2 = 1e9, id = 0;
@@ -21,31 +22,54 @@ function stones(x, y) {
   return { id, edge: Math.sqrt(d2) - Math.sqrt(d1) };
 }
 
-/** Trees in planters: at the four inner crossings of the logo's paths, and a few along the edges. */
-export const PLAZA_TREES = [
-  ...[1, 2].flatMap((i) => [1, 2].map((j) => [LOGO.x + i * PITCH - GAP / 2, LOGO.y + j * PITCH - GAP / 2])),
-  [PLAZA.x + 5, PLAZA.y + 5], [PLAZA.x + PLAZA.size - 6, PLAZA.y + 5],
-  [PLAZA.x + 5, PLAZA.y + PLAZA.size - 6], [PLAZA.x + PLAZA.size - 6, PLAZA.y + PLAZA.size - 6],
-];
+const PATH = 6; // path width
+const { x: X0, y: Y0, size: N } = PLAZA;
+const MID = Math.floor(N / 2);
+const ENTRY = 16; // half-width of the entrance paths (x 410–443 / y 494–527 on the page)
+
+/** Is page (x, y) on a path? Local u, v from the plaza's top-left. */
+function onPath(u, v) {
+  const ring = MARGIN / 2 - PATH / 2; // the ring path, centred in the margin
+  const inRing = (a) => a >= ring && a < ring + PATH;
+  const lo = ring, hi = N - ring - 1;
+  const inside = u >= lo && u <= hi && v >= lo && v <= hi;
+  if (inside && (inRing(u) || inRing(v) || inRing(N - 1 - u) || inRing(N - 1 - v))) return true;
+  // Between the zones: the gaps, with a strip of lawn either side.
+  for (const k of [1, 2]) {
+    const g = MARGIN + k * PITCH - GAP / 2 - PATH / 2;
+    if ((u >= g && u < g + PATH) || (v >= g && v < g + PATH)) return true;
+  }
+  // Entrances from the streets.
+  if (Math.abs(u - MID) < ENTRY && (v < MARGIN || v >= N - MARGIN)) return true;
+  if (Math.abs(v - MID) < ENTRY && (u < MARGIN || u >= N - MARGIN)) return true;
+  return false;
+}
+
+const FLOWERS = ['heart', 'duck', 'chalkPink', 'paper', 'flowerBlue2', 'templeRedLight'];
 
 export default {
   id: 'plaza',
   name: 'Plaza',
-  draw({ P, R, Ci }) {
-    for (let y = PLAZA.y; y < PLAZA.y + PLAZA.size; y++) for (let x = PLAZA.x; x < PLAZA.x + PLAZA.size; x++) {
-      const { id, edge } = stones(x, y);
-      P(x, y, edge < 0.9 ? 'pavingJoint' : pick(['paving', 'paving', 'paving2', 'paving3'], hash(id, 3, 62)));
+  draw({ P, R }) {
+    for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
+      const x = X0 + u, y = Y0 + v;
+      if (onPath(u, v)) {
+        const { id, edge } = stones(x, y);
+        P(x, y, edge < 0.9 ? 'pavingJoint' : pick(['paving', 'paving', 'paving2', 'paving3'], hash(id, 3, 62)));
+      } else {
+        const q = hash(x, y, 63);
+        // Lawn, with flowerbeds in the outer margin.
+        const edgeBand = u < 3 || v < 3 || u >= N - 3 || v >= N - 3;
+        if (edgeBand && hash(Math.floor(x / 3), Math.floor(y / 3), 64) < 0.55) P(x, y, q < 0.45 ? pick(FLOWERS, hash(x, y, 65)) : 'flowerLeaf');
+        else P(x, y, q < 0.03 ? 'treeLight' : pick(['grass', 'grass2', 'grass3'], hash(x, y, 43)));
+      }
     }
-    // Planters and their trees.
-    for (const [x, y] of PLAZA_TREES) {
-      Ci(x, y, 6, 'planter'); Ci(x, y, 5, 'grass2');
-      Ci(x + 2, y + 2, 6, 'treeDark'); Ci(x, y, 6, 'tree'); Ci(x - 2, y - 2, 2, 'treeLight');
-    }
-    // Benches in the margin, between the zones, facing in.
+    // Benches on the ring path, facing in.
     for (let i = 0; i < 3; i++) {
+      if (i === 1) continue; // the entrance is here
       const bx = LOGO.x + i * PITCH + CELL / 2 - 8;
-      R(bx, PLAZA.y + 3, 16, 3, 'timber'); R(bx, PLAZA.y + 6, 16, 1, 'timberDark');
-      R(bx, PLAZA.y + PLAZA.size - 7, 16, 3, 'timber'); R(bx, PLAZA.y + PLAZA.size - 4, 16, 1, 'timberDark');
+      R(bx, Y0 + 3, 16, 3, 'timber'); R(bx, Y0 + 6, 16, 1, 'timberDark');
+      R(bx, Y0 + N - 7, 16, 3, 'timber'); R(bx, Y0 + N - 4, 16, 1, 'timberDark');
     }
   },
 };

@@ -13,7 +13,7 @@
 //   olive        a mentor garden: one-on-ones on benches under the trees
 //
 // Each scene draws in its zone's own frame (0, 0 is the zone's top-left, CELL = 90).
-import { ZONES, CELL, PLAZA } from '../geometry.js';
+import { ZONES, CELL, PLAZA, LOGO, PITCH, GAP } from '../geometry.js';
 import { palette } from '../palette.js';
 import { shade } from '../lib/color.js';
 import { hash, pick, rng } from '../lib/rng.js';
@@ -246,9 +246,8 @@ function lightningTalks(d, r) {
 }
 
 function mentorGarden(d, r) {
-  const { P, R, Ci } = d;
-  const tree = (x, y, rad) => { Ci(x + 2, y + 2, rad, 'treeDark'); Ci(x, y, rad, 'tree'); Ci(x - 2, y - 2, 3, 'treeLight'); };
-  for (const [x, y] of [[12, 12], [66, 10], [14, 66], [70, 72], [42, 42]]) tree(x, y, 8);
+  const { P, R } = d;
+  // Its trees are in the canopy pass, drawn over everything (see TREES).
   // One-on-ones on benches in the shade.
   const bench = (x, y) => { R(x, y, 18, 4, 'timber'); R(x, y + 4, 18, 1, 'timberDark'); };
   bench(26, 22); who(P, 27, 16, 'down', look(r, { h: 'hairGrey', H: 'paper' }), []); who(P, 35, 16, 'down', look(r), BOOK);
@@ -272,6 +271,57 @@ function arrivals(d, r) {
   who(P, x + size - 9, y + mid + 54, 'left', look(r), BOOK2);
 }
 
+
+// ------------------------------------------------------------ the canopy
+
+/**
+ * A big tree from above: a shadow cast down-right, then a lumpy canopy of
+ * overlapping lobes, lit from the top left. `bloom` scatters blossom.
+ */
+function bigTree({ Ci, P }, x, y, rad, salt, bloom = false) {
+  Ci(x + 3, y + 4, rad, 'treeShade');
+  const lobes = 7;
+  const pts = [];
+  for (let i = 0; i < lobes; i++) {
+    const a = (i / lobes) * Math.PI * 2 + hash(salt, i, 95);
+    const d = rad * 0.5;
+    pts.push([Math.round(x + Math.cos(a) * d), Math.round(y + Math.sin(a) * d), Math.round(rad * (0.5 + hash(salt, i, 96) * 0.15))]);
+  }
+  for (const [px, py, pr] of pts) Ci(px + 1, py + 1, pr, 'treeDark');
+  for (const [px, py, pr] of pts) Ci(px, py, pr - 1, 'tree');
+  Ci(x, y, Math.round(rad * 0.55), 'tree');
+  for (const [px, py, pr] of pts) if (px <= x && py <= y) Ci(px - 1, py - 1, Math.max(1, Math.round(pr * 0.45)), 'treeMid');
+  Ci(x - Math.round(rad * 0.35), y - Math.round(rad * 0.35), Math.max(1, Math.round(rad * 0.2)), 'treeLight');
+  if (bloom) for (let i = 0; i < rad * 2; i++) {
+    const a = hash(salt, i, 97) * Math.PI * 2, r = hash(salt, i, 98) * rad * 0.9;
+    P(x + Math.cos(a) * r, y + Math.sin(a) * r, 'blossom');
+  }
+}
+
+const cross = (i, j) => [LOGO.x + i * PITCH - GAP / 2, LOGO.y + j * PITCH - GAP / 2];
+const Z = (k, u, v) => [ZONES[k].x + u, ZONES[k].y + v];
+
+/** [x, y, radius, bloom] on the page. */
+export const TREES = [
+  // Where the paths between the zones cross: the biggest ones.
+  [...cross(1, 1), 13, true], [...cross(2, 1), 13], [...cross(1, 2), 13], [...cross(2, 2), 13, true],
+  // In the rounded outer corners of the logo.
+  [PLAZA.x + 14, PLAZA.y + 14, 13], [PLAZA.x + PLAZA.size - 15, PLAZA.y + 14, 13, true], [PLAZA.x + 14, PLAZA.y + PLAZA.size - 15, 13],
+  // Along the edges, between the benches and the entrances.
+  [PLAZA.x + 6, PLAZA.y + 110, 8], [PLAZA.x + 6, PLAZA.y + 214, 8, true],
+  [PLAZA.x + PLAZA.size - 7, PLAZA.y + 110, 8, true], [PLAZA.x + PLAZA.size - 7, PLAZA.y + 214, 8],
+  [PLAZA.x + 110, PLAZA.y + 6, 8], [PLAZA.x + 214, PLAZA.y + 6, 8, true],
+  [PLAZA.x + 110, PLAZA.y + PLAZA.size - 7, 8, true], [PLAZA.x + 214, PLAZA.y + PLAZA.size - 7, 8],
+  [PLAZA.x + PLAZA.size - 8, PLAZA.y + PLAZA.size - 8, 7],
+  // Inside the zones, where the scenes leave room.
+  Z(0, 80, 78).concat([9]), Z(0, 8, 76).concat([8, true]),
+  Z(3, 76, 40).concat([11]), Z(3, 78, 70).concat([8, true]),
+  Z(2, 80, 76).concat([9, true]), Z(5, 80, 12).concat([9]),
+  Z(6, 44, 38).concat([9, true]), Z(6, 80, 14).concat([8]),
+  // The mentor garden is mostly shade.
+  Z(8, 10, 40).concat([10]), Z(8, 72, 12).concat([11, true]), Z(8, 76, 76).concat([10]), Z(8, 30, 74).concat([10, true]),
+];
+
 const SCENES = [whiteboardClass, pairTables, chalkDiagrams, hackathon, templeSteps, mobAndDuck, readingCircle, lightningTalks, mentorGarden];
 
 export default {
@@ -281,5 +331,6 @@ export default {
     const r = rng(2026);
     ZONES.forEach((f, k) => SCENES[k](d.at(f.x, f.y), r));
     arrivals(d, r);
+    TREES.forEach(([x, y, rad, bloom], i) => bigTree(d, x, y, rad, i + 1, bloom));
   },
 };

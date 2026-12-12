@@ -96,9 +96,9 @@ Proposed stack, from bottom to top:
 | 1 | `ground` | Base terrain and asphalt, the city street grid, lane markings |
 | 2 | `city-blocks` | District floors and roofs: offices, meeting rooms, robot yards, plazas, server rooms, parking, giant objects |
 | 3 | `city-life` | People, suits, robots, cars, drones, fires and smoke |
-| 4 | `plaza` | The source's open plaza: irregular paving out to the streets, planter trees, benches. No wall, no moat |
+| 4 | `plaza` | The source's open park: lawn and flowerbeds out to the streets, irregular flagstone paths, benches. No wall, no moat |
 | 5 | `logo` | The nine logo zones in the logo's colors, and the red temple roof at the centre |
-| 6 | `source-life` | Coding, teaching and learning outdoors: whiteboard class, pair tables, chalk diagrams, hackathon, temple steps, mob programming and a rubber duck, reading circle, lightning talks, mentor garden |
+| 6 | `source-life` | Coding, teaching and learning outdoors: whiteboard class, pair tables, chalk diagrams, hackathon, temple steps, mob programming and a rubber duck, reading circle, lightning talks, mentor garden; big trees over everything |
 | 7 | `details` | Hidden references and small stories for the long look |
 | 8 | `legend` | Name and years, as a pixel-art cartouche |
 

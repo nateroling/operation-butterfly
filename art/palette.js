@@ -62,6 +62,9 @@ export const palette = {
   barnRidge: '#7A0E24',
   // The source: the red temple and its people (art/layers/logo.js, source-life.js)
   // The source plaza (art/layers/plaza.js, logo.js, source-life.js)
+  treeShade: '#2A5A2A',
+  treeMid: '#4BAA44',
+  blossom: '#FFC2D6',
   paving: '#D3CAB8',
   paving2: '#CABFAC',
   paving3: '#DCD4C3',
