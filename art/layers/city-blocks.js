@@ -15,6 +15,12 @@ import { drawGigFloor } from '../districts/gig-hub.js';
 import { drawCafeFloor } from '../districts/cafe.js';
 import { drawPodsFloor } from '../districts/pods.js';
 import { drawFactoryFloor } from '../districts/robot-factory.js';
+import { drawGraveyardFloor } from '../districts/graveyard.js';
+import { drawLandfillFloor } from '../districts/landfill.js';
+import { drawJobFairFloor } from '../districts/job-fair.js';
+import { drawRooftopFloor } from '../districts/rooftop.js';
+import { drawMineFloor } from '../districts/data-mine.js';
+import { drawWfhFloor } from '../districts/wfh.js';
 
 export default {
   id: 'city-blocks',
@@ -35,5 +41,11 @@ export default {
     drawCafeFloor(d); // west of the farm, 1 × 3: the café queue
     drawPodsFloor(d); // west edge, 2 × 1: the quiet pods
     drawFactoryFloor(d); // east edge, 1 × 5: the robot factory
+    drawGraveyardFloor(d); // south-east of the farm, 2 × 2: the startup graveyard
+    drawLandfillFloor(d); // south of the farm, 4 × 1: the inbox landfill
+    drawJobFairFloor(d); // west, 3 × 1: the job fair
+    drawRooftopFloor(d); // east, 3 × 1: the thought-leadership rooftop
+    drawMineFloor(d); // south of the farm, 4 × 2: the data mine
+    drawWfhFloor(d); // bottom centre, 4 × 2: work from home
   },
 };

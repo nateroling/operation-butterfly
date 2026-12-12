@@ -117,6 +117,27 @@
   IPO window, a BRIDGE LOAN ATM, a burn-rate barrel, and NO CLOCKS, NO
   WINDOWS, NO REVENUE by the door.
 
+## 2026-12-12: the rest of the city
+
+- **Every block outside the farm now has a district.** Fourteen new ones,
+  built on a shared `art/districts/frame.js` (block frames, walls, 2× text,
+  cars, fire, smoke, worded speech bubbles):
+  - north: THE CLOUD data center on fire (bx 3–6, by 0–1), a strip of
+    packed glass meeting rooms (by 2), the giant-phone shrine (by 3);
+  - west: return-to-office parking (bx 0–2, by 3), the café queue under a
+    giant coffee cup (bx 2, by 4–6), quiet pods (bx 0–1, by 6), the job fair
+    with its ATS shredder (bx 0–2, by 9);
+  - east: the gig courier hub (bx 7–9, by 3), the robot factory making NEW
+    HIRES (bx 9, by 4–8), the SUNSET ACRES startup graveyard (bx 7–8,
+    by 7–8), the thought-leadership rooftop (bx 7–9, by 9);
+  - south: the inbox landfill (bx 3–6, by 8), the data mine feeding MODEL 9
+    (bx 3–6, by 9–10), and eight work-from-home houses on one all-hands call
+    (bx 3–6, by 11–12).
+- The meeting rooms and the shrine are two 4 × 1 strips rather than 2 × 2
+  squares, so the street at page y 252–265 stays open for the breadlines'
+  queue tail.
+- The graveyard's headstones reuse the casino's dead slot-machine labels.
+
 ## Open questions
 
 - Where does the legend sit (corner cartouche vs. along the moat)?

@@ -15,6 +15,12 @@ import { drawGigLife } from '../districts/gig-hub.js';
 import { drawCafeLife } from '../districts/cafe.js';
 import { drawPodsLife } from '../districts/pods.js';
 import { drawFactoryLife } from '../districts/robot-factory.js';
+import { drawGraveyardLife } from '../districts/graveyard.js';
+import { drawLandfillLife } from '../districts/landfill.js';
+import { drawJobFairLife } from '../districts/job-fair.js';
+import { drawRooftopLife } from '../districts/rooftop.js';
+import { drawMineLife } from '../districts/data-mine.js';
+import { drawWfhLife } from '../districts/wfh.js';
 
 export default {
   id: 'city-life',
@@ -35,5 +41,11 @@ export default {
     drawCafeLife(d); // west of the farm, 1 × 3: the café queue
     drawPodsLife(d); // west edge, 2 × 1: the quiet pods
     drawFactoryLife(d); // east edge, 1 × 5: the robot factory
+    drawGraveyardLife(d); // south-east of the farm, 2 × 2: the startup graveyard
+    drawLandfillLife(d); // south of the farm, 4 × 1: the inbox landfill
+    drawJobFairLife(d); // west, 3 × 1: the job fair
+    drawRooftopLife(d); // east, 3 × 1: the thought-leadership rooftop
+    drawMineLife(d); // south of the farm, 4 × 2: the data mine
+    drawWfhLife(d); // bottom centre, 4 × 2: work from home
   },
 };
