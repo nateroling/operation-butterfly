@@ -34,14 +34,15 @@ export const LOGO = { x: PLAZA.x + MARGIN, y: PLAZA.y + MARGIN, size: LOGO_SIZE 
 /** Centre of the logo. */
 export const CENTER = { x: LOGO.x + Math.floor(LOGO_SIZE / 2), y: LOGO.y + Math.floor(LOGO_SIZE / 2) };
 
-/** Zone corner radii: the logo's big outer corners, and the small inner ones. */
-export const ZONE_RADIUS = { outer: 24, inner: 7 };
+/**
+ * Zone corner radius. Every zone is shaped like the logo's squares: top-left,
+ * top-right and bottom-left rounded with a big radius, bottom-right square.
+ */
+export const ZONE_RADIUS = 30;
 
 /**
  * The nine zones in logo order (row-major, top-left first), each an outdoor
  * place for coding, teaching or learning, in the logo's colors.
- * Corner radii follow the logo: the three outer rounded corners are large,
- * the bottom-right corner of the bottom-right zone is square.
  */
 export const ZONE_NAMES = [
   'whiteboard-class', 'pair-tables', 'chalk-diagrams',
@@ -51,11 +52,6 @@ export const ZONE_NAMES = [
 
 export const ZONES = ZONE_NAMES.map((name, k) => {
   const i = k % 3, j = Math.floor(k / 3);
-  const { outer, inner } = ZONE_RADIUS;
-  const r = [inner, inner, inner, inner];
-  if (k === 0) r[0] = outer;
-  if (k === 2) r[1] = outer;
-  if (k === 6) r[2] = outer;
-  if (k === 8) r[3] = 0;
-  return { k, name, x: LOGO.x + i * PITCH, y: LOGO.y + j * PITCH, size: CELL, radii: r };
+  const R = ZONE_RADIUS;
+  return { k, name, x: LOGO.x + i * PITCH, y: LOGO.y + j * PITCH, size: CELL, radii: [R, R, R, 0] };
 });

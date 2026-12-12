@@ -166,8 +166,8 @@ function templeSteps(d, r) {
   const { P, R } = d;
   // Steps out from under each eave, and people heading up them.
   const c = CELL / 2;
-  for (let j = 0; j < 3; j++) R(c - 10 + j, CELL + j, 20 - 2 * j, 1, j % 2 ? 'stone2' : 'stone3');
-  for (let j = 0; j < 3; j++) R(c - 10 + j, -1 - j, 20 - 2 * j, 1, j % 2 ? 'stone2' : 'stone3');
+  for (let j = 0; j < 3; j++) R(c - 10 + j, CELL + j, 20 - 2 * j, 1, j % 2 ? 'pavingJoint' : 'paving3');
+  for (let j = 0; j < 3; j++) R(c - 10 + j, -1 - j, 20 - 2 * j, 1, j % 2 ? 'pavingJoint' : 'paving3');
   who(P, c - 13, CELL + 2, 'up', look(r), BOOK);
   who(P, c + 4, CELL + 1, 'up', look(r), LAPTOP);
   who(P, c - 4, -11, 'down', look(r), BOOK2);
@@ -312,7 +312,7 @@ export const TREES = [
   [PLAZA.x + 110, PLAZA.y + 6, 6], [PLAZA.x + 214, PLAZA.y + 6, 6, true],
   [PLAZA.x + 110, PLAZA.y + PLAZA.size - 7, 6, true], [PLAZA.x + 214, PLAZA.y + PLAZA.size - 7, 6],
   // Inside the zones, where the scenes leave room, clear of the zone edges.
-  Z(0, 74, 72).concat([9]), Z(0, 14, 72).concat([8, true]),
+  Z(0, 74, 72).concat([9]), Z(0, 80, 44).concat([7, true]),
   Z(3, 72, 42).concat([10]), Z(3, 74, 70).concat([7, true]),
   Z(2, 72, 72).concat([8, true]), Z(5, 74, 16).concat([8]),
   Z(6, 44, 38).concat([9, true]), Z(6, 72, 16).concat([8]),

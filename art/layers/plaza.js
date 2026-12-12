@@ -1,9 +1,9 @@
-// Layer 4: plaza. The source's ground: an open park filling the whole 4 × 4
-// block area out to the streets, with no wall and no moat. Lawn everywhere,
-// flowerbeds along the edges, and paths of irregular flagstones (jittered
-// cells, not a grid): a ring path round the logo, paths between the zones,
-// and an entrance path in from the middle of each side, lined up with the
-// crosswalks. The big trees are drawn on top of everything, in source-life.
+// Layer 4: plaza. The source's ground: an open square filling the whole 4 × 4
+// block area out to the streets, with no wall and no moat. Cool grey
+// flagstones (irregular jittered cells, not a grid) everywhere the logo's
+// zones don't cover, including the corners their curves leave open, and a
+// border of flowerbeds broken by an entrance in the middle of each side,
+// lined up with the crosswalks. Trees are drawn on top, in source-life.
 import { PLAZA, LOGO, PITCH, CELL, GAP, MARGIN } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
@@ -32,6 +32,9 @@ function onPath(u, v) {
   const ring = MARGIN / 2 - PATH / 2; // the ring path, centred in the margin
   const inRing = (a) => a >= ring && a < ring + PATH;
   const lo = ring, hi = N - ring - 1;
+  // Everything inside the logo's box that the zones don't cover is stone:
+  // the paths between them and the corners their curves leave open.
+  if (u >= 3 && u < N - 3 && v >= 3 && v < N - 3) return true; // and the margin round it, inside the flowerbeds
   const inside = u >= lo && u <= hi && v >= lo && v <= hi;
   if (inside && (inRing(u) || inRing(v) || inRing(N - 1 - u) || inRing(N - 1 - v))) return true;
   // Between the zones: the gaps, with a strip of lawn either side.

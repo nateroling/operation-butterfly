@@ -33,7 +33,7 @@ function surface(k, x, y, X, Y) {
  * zone. Light falls from the top left, so the north and west slopes are lit
  * and the south and east ones are in shade. Gold eave tips and finial.
  */
-function temple({ P, inRR, Ci }, ox, oy) {
+function temple({ P, inRR, Ci }, ox, oy, radii) {
   const lo = 0, hi = CELL - 1;
   const c = (lo + hi) / 2, outer = c, upper = Math.round(c * 0.48);
   const FACET = {
@@ -43,7 +43,7 @@ function temple({ P, inRR, Ci }, ox, oy) {
     s: ['barnRedShade', 'templeShadow'],
   };
   for (let y = lo; y <= hi; y++) for (let x = lo; x <= hi; x++) {
-    if (!inRR(x, y, lo, lo, hi, hi, [7, 7, 7, 7])) continue;
+    if (!inRR(x, y, lo, lo, hi, hi, radii)) continue;
     const dx = x - c, dy = y - c, ax = Math.abs(dx), ay = Math.abs(dy);
     const dd = Math.max(ax, ay);
     const facet = ay >= ax ? (dy < 0 ? 'n' : 's') : (dx < 0 ? 'w' : 'e');
@@ -63,8 +63,10 @@ function temple({ P, inRR, Ci }, ox, oy) {
     P(ox + x, oy + y, col);
   }
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    const ex = Math.round(c + sx * (outer - 3)), ey = Math.round(c + sy * (outer - 3));
-    P(ox + ex, oy + ey, 'gold'); P(ox + ex + sx, oy + ey + sy, 'goldDark'); P(ox + ex - sx, oy + ey - sy, 'gold');
+    if (sx > 0 && sy > 0) { // the one square corner gets an upturned gold eave tip
+      const ex = Math.round(c + sx * (outer - 3)), ey = Math.round(c + sy * (outer - 3));
+      P(ox + ex, oy + ey, 'gold'); P(ox + ex + sx, oy + ey + sy, 'goldDark'); P(ox + ex - sx, oy + ey - sy, 'gold');
+    }
     const ux = Math.round(c + sx * upper), uy = Math.round(c + sy * upper);
     P(ox + ux, oy + uy, 'gold'); P(ox + ux + sx, oy + uy + sy, 'goldDark');
   }
@@ -78,7 +80,7 @@ export default {
   draw(d) {
     const { P, inRR } = d;
     for (const f of ZONES) {
-      if (f.k === 4) { temple(d, f.x, f.y); continue; }
+      if (f.k === 4) { temple(d, f.x, f.y, f.radii); continue; }
       for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) {
         if (inRR(x, y, 0, 0, CELL - 1, CELL - 1, f.radii)) P(f.x + x, f.y + y, surface(f.k, x, y, f.x + x, f.y + y));
       }

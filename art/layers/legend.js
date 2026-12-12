@@ -26,7 +26,7 @@ export default {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const onPath = x >= PATH.x0 && x <= PATH.x1 && y < 36;
       const X = X0 + x, Y = Y0 + y;
-      if (onPath) { P(x, y, y % 6 === 0 || (x - PATH.x0) % 8 === 0 ? 'stone2' : 'stone3'); continue; }
+      if (onPath) { P(x, y, y % 6 === 0 || (x - PATH.x0) % 8 === 0 ? 'pavingJoint' : 'paving3'); continue; }
       const edge = x < 4 || y < 4 || x >= W - 4 || y >= H - 4;
       if (edge && hash(X >> 1, Y >> 1, 3502) < 0.6) P(x, y, hash(X, Y, 3503) < 0.45 ? FLOWERS[Math.floor(hash(X, Y, 3504) * FLOWERS.length)] : 'flowerLeaf');
       else P(x, y, hash(X, Y, 3505) < 0.03 ? 'treeLight' : ['grass', 'grass2', 'grass3'][Math.floor(hash(X, Y, 43) * 3)]);
@@ -39,7 +39,7 @@ export default {
 
     // Footprints from the title up the path, and the one walking in.
     const mid = Math.floor((PATH.x0 + PATH.x1) / 2);
-    for (let y = 40; y > 20; y -= 4) P(mid - 2 + ((y >> 2) % 2) * 3, y, 'stone2');
+    for (let y = 40; y > 20; y -= 4) P(mid - 2 + ((y >> 2) % 2) * 3, y, 'pavingJoint');
     // Drawn at 2×, so the one arriving reads as the page's protagonist.
     const fx = mid - 8, fy = 4;
     const P2 = (x, y, c) => R(fx + x * 2, fy + y * 2, 2, 2, c);
