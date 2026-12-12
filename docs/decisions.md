@@ -164,6 +164,10 @@
   legend strip. To make it work, `composite()` in `art/lib/buffer.js` now
   alpha-blends pixels whose alpha is below 255 (opaque pixels still
   replace, so every other layer renders as before).
+- Later the same day (Nate: less uniform, visible clouds, with a flat-
+  illustration reference) the base haze was thinned and 14 smog clouds
+  added: stacks of flat capsules joined by narrow necks, pale olive-grey,
+  each casting a darker shadow down and right onto the city.
 - **The data mine is gone** (Nate didn't love it). Its 4 × 2 below the legend
   is now the STACK RANK arena (`art/districts/arena.js`): a colosseum of
   employees, a bell-curve scoreboard (10 PCT MUST GO), duels in the sand,
