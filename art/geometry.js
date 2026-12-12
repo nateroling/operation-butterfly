@@ -64,3 +64,26 @@ export const ZONES = ZONE_NAMES.map((name, k) => {
   });
   return { k, name, x: LOGO.x + i * PITCH, y: LOGO.y + j * PITCH, size: CELL, radii };
 });
+
+/**
+ * The bright source region's outline: the plaza box with the logo's corners
+ * (big radius top-left, top-right, bottom-left; square bottom-right), so the
+ * whole happy part reads as the logo from a distance. Everything in the
+ * plaza box outside it belongs to the grim city.
+ */
+export const SOURCE_RADIUS = ZONE_RADIUS.outer + MARGIN; // 62, concentric with the logo's curves
+
+/**
+ * Signed distance to the source outline: > 0 outside (px), < 0 inside
+ * (px to the nearest edge), so callers can fade or band along it.
+ */
+export function sourceDist(x, y) {
+  const x0 = PLAZA.x, y0 = PLAZA.y, x1 = PLAZA.x + PLAZA.size - 1, y1 = PLAZA.y + PLAZA.size - 1;
+  const r = SOURCE_RADIUS;
+  const corner = (cx, cy) => Math.hypot(x - cx, y - cy) - r;
+  if (x < x0 + r && y < y0 + r) return corner(x0 + r, y0 + r);
+  if (x > x1 - r && y < y0 + r) return corner(x1 - r, y0 + r);
+  if (x < x0 + r && y > y1 - r) return corner(x0 + r, y1 - r);
+  const out = Math.max(x0 - x, x - x1, y0 - y, y - y1);
+  return out;
+}

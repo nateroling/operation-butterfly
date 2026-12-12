@@ -38,7 +38,9 @@ The page is a **plan view, a pixel-art map seen from straight above**:
   | **middle** | teal: hackathon table | **red temple** (the logo's red center: a two-tier red roof from above) | light green with the darker swoosh: mob programming, a giant rubber duck |
   | **bottom** | green: reading circle | green-to-yellow-green: lightning talks on terraces | olive with a darker diagonal: mentor garden |
 
-  Cool grey flagstones fill everything between and around the zones,
+  The whole bright region has the logo's outline too (big rounded corners
+  top-left, top-right, bottom-left), and the corners outside the curve are
+  the grim city. Cool grey flagstones fill everything between and around the zones,
   including the corners their curves leave open, with trees, benches and a
   border of flowerbeds. There is no wall and no moat: the source is open to the city,
   and people walk in from every side.

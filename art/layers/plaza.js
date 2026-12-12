@@ -4,7 +4,7 @@
 // zones don't cover, including the corners their curves leave open, and a
 // border of flowerbeds broken by an entrance in the middle of each side,
 // lined up with the crosswalks. Trees are drawn on top, in source-life.
-import { PLAZA, LOGO, PITCH, CELL, GAP, MARGIN } from '../geometry.js';
+import { PLAZA, LOGO, PITCH, CELL, GAP, MARGIN, sourceDist } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
 const STONE = 6; // mean flagstone size
@@ -48,6 +48,15 @@ function onPath(u, v) {
   return false;
 }
 
+/** The city's dead ground, in the plaza box's corners outside the curve: cracked concrete, dead weeds, litter. */
+function deadGround(x, y) {
+  const q = hash(x, y, 67);
+  if (q < 0.015) return 'newspaper';
+  if (q < 0.03) return 'ash2';
+  if (hash(Math.floor(x / 5), Math.floor(y / 4), 68) < 0.08 && q < 0.5) return 'asphalt'; // cracks
+  return pick(['asphaltLight', 'street', 'asphaltLight', 'binGrey'], hash(x, y, 69));
+}
+
 const FLOWERS = ['heart', 'duck', 'chalkPink', 'paper', 'flowerBlue2', 'templeRedLight'];
 
 export default {
@@ -56,16 +65,16 @@ export default {
   draw({ P, R }) {
     for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       const x = X0 + u, y = Y0 + v;
-      if (onPath(u, v)) {
-        const { id, edge } = stones(x, y);
-        P(x, y, edge < 0.9 ? 'pavingJoint' : pick(['paving', 'paving', 'paving2', 'paving3'], hash(id, 3, 62)));
-      } else {
-        const q = hash(x, y, 63);
-        // Lawn, with flowerbeds in the outer margin.
-        const edgeBand = u < 3 || v < 3 || u >= N - 3; // no flowerbed along the south edge: it runs straight into the name lawn
-        if (edgeBand && hash(Math.floor(x / 3), Math.floor(y / 3), 64) < 0.55) P(x, y, q < 0.45 ? pick(FLOWERS, hash(x, y, 65)) : 'flowerLeaf');
-        else P(x, y, q < 0.03 ? 'treeLight' : pick(['grass', 'grass2', 'grass3'], hash(x, y, 43)));
+      const sd = sourceDist(x + 0.5, y + 0.5);
+      if (sd > 0) { P(x, y, deadGround(x, y)); continue; } // outside the curve: the city
+      // A border of flowerbeds just inside the outline, except along the
+      // south edge, which runs straight into the name lawn.
+      if (sd > -3 && v < N - 3 && !(Math.abs(u - MID) < ENTRY || Math.abs(v - MID) < ENTRY)) {
+        P(x, y, hash(Math.floor(x / 3), Math.floor(y / 3), 64) < 0.55 && hash(x, y, 63) < 0.45 ? pick(FLOWERS, hash(x, y, 65)) : pick(['flowerLeaf', 'grass2'], hash(x, y, 66)));
+        continue;
       }
+      const { id, edge } = stones(x, y);
+      P(x, y, edge < 0.9 ? 'pavingJoint' : pick(['paving', 'paving', 'paving2', 'paving3'], hash(id, 3, 62)));
     }
     // Benches on the ring path, facing in.
     for (let i = 0; i < 3; i++) {
