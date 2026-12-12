@@ -49,7 +49,7 @@ function onPath(u, v) {
 }
 
 
-/** A pale meadow (averages #BFD085), for the corners outside the source's curve and the name strip: dry grass in soft streaks, tufts, and a few tiny flowers. */
+/** A pale meadow (averages #778E6D), for the corners outside the source's curve and the name strip: dry grass in soft streaks, tufts, and a few tiny flowers. */
 export function meadow(X, Y) {
   const q = hash(X, Y, 3601);
   if (q < 0.012) return pick(['paper', 'meadowLilac', 'meadowGold'], hash(X, Y, 3602));

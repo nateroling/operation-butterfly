@@ -65,12 +65,12 @@ export const palette = {
   treeShade: '#2A5A2A',
   treeMid: '#4BAA44',
   blossom: '#FFC2D6',
-  // The meadow (plaza.js meadow()): averages #BFD085 (Nate, 2026-12-12)
-  meadow: '#C2D488',
-  meadow2: '#BACC80',
-  meadow3: '#CCDD94',
-  meadowTuft: '#A8BC6E',
-  meadowBlade: '#9CB264',
+  // The meadow (plaza.js meadow()): averages #778E6D (Nate, 2026-12-12)
+  meadow: '#79906F',
+  meadow2: '#728968',
+  meadow3: '#829978',
+  meadowTuft: '#657C5D',
+  meadowBlade: '#5D7655',
   meadowLilac: '#CDB8D8',
   meadowGold: '#E8B94A',
   paving: '#BFC4C9',
