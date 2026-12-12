@@ -26,8 +26,8 @@ The page is a **plan view, a pixel-art map seen from straight above**:
 
 - **The center is an open plaza, the source**, where people code, teach and
   learn together outdoors. Its nine zones are laid out exactly like the Source
-  Allies logo: a 3 × 3 grid of rounded squares, with the outer corners rounded
-  top-left, top-right and bottom-left and square bottom-right. The zones carry
+  Allies logo: a 3 × 3 grid of squares, each rounded with a big radius at
+  top-left, top-right and bottom-left and square at bottom-right. The zones carry
   the logo's colors:
 
   | | left | middle | right |
@@ -36,8 +36,9 @@ The page is a **plan view, a pixel-art map seen from straight above**:
   | **middle** | teal: hackathon table | **red temple** (the logo's red center: a two-tier red roof from above) | light green with the darker swoosh: mob programming, a giant rubber duck |
   | **bottom** | green: reading circle | green-to-yellow-green: lightning talks on terraces | olive with a darker diagonal: mentor garden |
 
-  Paving runs between the zones and out to the streets, with planter trees
-  and benches. There is no wall and no moat: the source is open to the city,
+  Cool grey flagstones fill everything between and around the zones,
+  including the corners their curves leave open, with trees, benches and a
+  border of flowerbeds. There is no wall and no moat: the source is open to the city,
   and people walk in from every side.
 - **Outside is chaos**: a city grid in the spirit of Bosch's *Garden
   of Earthly Delights*, drawn as dense pixel art. Open-plan offices with the
