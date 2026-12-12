@@ -351,14 +351,6 @@ export const palette = {
   dataGlow2: '#2FB0B8',
   rail: '#4A4A4E',
 
-  // Work from home (art/districts/wfh.js)
-  lawn: '#5FA84E',
-  lawn2: '#579C47',
-  pool: '#4FB8E0',
-  poolDeep: '#3A9ACB',
-  tile: '#D8D4CA',
-  sofa: '#7A5A8E',
-
   // Gig hub, robot factory, pods, rooftop
   courierTeal: '#1FA88E',
   courierOrange: '#F07A20',

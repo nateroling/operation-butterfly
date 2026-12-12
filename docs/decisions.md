@@ -138,6 +138,21 @@
   queue tail.
 - The graveyard's headstones reuse the casino's dead slot-machine labels.
 
+## 2026-12-12: streets, legend, landfill moved
+
+- **Ground lost its grid** (Nate: it should look integrated with the city).
+  No more dashed centre lines: worn, patched asphalt with cracks and
+  manholes, a sidewalk and curb along every block, and zebra crossings at a
+  scatter of intersections and at the centre's four entrances (north/south
+  x 410–443, west/east y 494–527). Cars and pedestrians live in
+  `art/districts/streets.js` (city-life), which keeps a list of every
+  district's blocks so nothing drives through a building.
+- **Legend:** the strip directly below the centre (bx 3–6, by 8) is a quiet
+  plaza with NATE ROLING 2026 - at 3×, and one figure, drawn at 2×, walking
+  up a path into the centre's south entrance.
+- The **work-from-home houses** were dropped (Nate wasn't sure what they
+  were). The **inbox landfill** moved from under the centre to the bottom
+  4 × 2 in their place and grew a second band of heaps.
+
 ## Open questions
 
-- Where does the legend sit (corner cartouche vs. along the moat)?

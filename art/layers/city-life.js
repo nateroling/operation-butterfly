@@ -20,7 +20,7 @@ import { drawLandfillLife } from '../districts/landfill.js';
 import { drawJobFairLife } from '../districts/job-fair.js';
 import { drawRooftopLife } from '../districts/rooftop.js';
 import { drawMineLife } from '../districts/data-mine.js';
-import { drawWfhLife } from '../districts/wfh.js';
+import { drawStreetsLife } from '../districts/streets.js';
 
 export default {
   id: 'city-life',
@@ -42,10 +42,10 @@ export default {
     drawPodsLife(d); // west edge, 2 × 1: the quiet pods
     drawFactoryLife(d); // east edge, 1 × 5: the robot factory
     drawGraveyardLife(d); // south-east of the farm, 2 × 2: the startup graveyard
-    drawLandfillLife(d); // south of the farm, 4 × 1: the inbox landfill
+    drawLandfillLife(d); // bottom centre, 4 × 2: the inbox landfill
     drawJobFairLife(d); // west, 3 × 1: the job fair
     drawRooftopLife(d); // east, 3 × 1: the thought-leadership rooftop
     drawMineLife(d); // south of the farm, 4 × 2: the data mine
-    drawWfhLife(d); // bottom centre, 4 × 2: work from home
+    drawStreetsLife(d); // traffic and people in the streets between districts
   },
 };
