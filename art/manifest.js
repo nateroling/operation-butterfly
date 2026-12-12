@@ -8,6 +8,6 @@ import logo from './layers/logo.js';
 import sourceLife from './layers/source-life.js';
 import smog from './layers/smog.js';
 import details from './layers/details.js';
-import legend from './layers/legend.js';
+import legend, { legendGround } from './layers/legend.js';
 
-export const layers = [ground, cityBlocks, cityLife, plaza, logo, sourceLife, smog, details, legend];
+export const layers = [ground, cityBlocks, cityLife, plaza, logo, sourceLife, legendGround, smog, details, legend];

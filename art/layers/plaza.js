@@ -49,7 +49,7 @@ function onPath(u, v) {
 }
 
 /** The city's dead ground, in the plaza box's corners outside the curve: cracked concrete, dead weeds, litter. */
-function deadGround(x, y) {
+export function deadGround(x, y) {
   const q = hash(x, y, 67);
   if (q < 0.015) return 'newspaper';
   if (q < 0.03) return 'ash2';

@@ -7,13 +7,11 @@
 //     necks, in the style of a flat-illustration sky), olive-grey, each with
 //     a darker shadow dropped below it onto the city.
 // It stays off the source, following its rounded logo outline (fading in
-// over the first pixels outside it), and off the name plaza below it.
+// over the first pixels outside it).
 import { PAGE, sourceDist } from '../geometry.js';
 import { hash, rng } from '../lib/rng.js';
-import { LEGEND } from './legend.js';
 
 const FADE = 10; // px of fade outside the source outline
-const LG = LEGEND.box;
 const SHADOW = { dx: 4, dy: 7 };
 
 /** Smooth value noise in [0, 1). */
@@ -86,9 +84,7 @@ export default {
     fillAll((x, y) => {
       const ds = Math.max(0, sourceDist(x + 0.5, y + 0.5) - 1); // follows the source's rounded outline
       if (ds === 0) return null;
-      const dl = outside(x, y, LG);
-      if (dl === 0) return null;
-      const near = Math.min(1, ds / FADE, dl / 8);
+      const near = Math.min(1, ds / FADE); // the name strip below is city ground now: smog over it too
       const i = y * W + x;
       if (body[i]) {
         // Cloud body: flat and pale, a touch lighter on its top rows.
