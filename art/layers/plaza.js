@@ -7,10 +7,10 @@
 import { PLAZA, LOGO, PITCH, CELL, GAP, MARGIN, sourceDist } from '../geometry.js';
 import { hash, pick } from '../lib/rng.js';
 
-const STONE = 6; // mean flagstone size
+export const STONE = 6; // mean flagstone size
 
 /** Distance to the edge between the nearest two jittered cell centres, and the nearest's id. */
-function stones(x, y) {
+export function stones(x, y) {
   const cx = Math.floor(x / STONE), cy = Math.floor(y / STONE);
   let d1 = 1e9, d2 = 1e9, id = 0;
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
