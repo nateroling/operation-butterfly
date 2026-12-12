@@ -6,12 +6,14 @@
 //   - smog clouds: flat, stacked capsule shapes (pills joined by narrow
 //     necks, in the style of a flat-illustration sky), olive-grey, each with
 //     a darker shadow dropped below it onto the city.
-// It stays off the source, following its rounded logo outline (fading in
-// over the first pixels outside it), and off the name strip's meadow.
-import { PAGE, CITY, sourceDist } from '../geometry.js';
+// It stays off the source's whole box (the corners outside the logo's curve
+// are meadow), fading in over the first pixels outside it, and off the name
+// strip's meadow.
+import { PAGE, CITY, PLAZA } from '../geometry.js';
 import { LEGEND } from './legend.js';
 
 // The name strip below the source, up over the old street to meet it.
+const SRC = { x0: PLAZA.x, y0: PLAZA.y, x1: PLAZA.x + PLAZA.size - 1, y1: PLAZA.y + PLAZA.size - 1 };
 const LG = { ...LEGEND.box, y0: LEGEND.box.y0 - CITY.street };
 import { hash, rng } from '../lib/rng.js';
 
@@ -86,7 +88,7 @@ export default {
     const { body, shadow } = cloudMap();
     const hex = (v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0');
     fillAll((x, y) => {
-      const ds = Math.max(0, sourceDist(x + 0.5, y + 0.5) - 1); // follows the source's rounded outline
+      const ds = outside(x, y, SRC); // the whole source box: the curve's corners are meadow
       if (ds === 0) return null;
       const dl = outside(x, y, LG);
       if (dl === 0) return null;

@@ -48,13 +48,16 @@ function onPath(u, v) {
   return false;
 }
 
-/** The city's dead ground, in the plaza box's corners outside the curve: cracked concrete, dead weeds, litter. */
-export function deadGround(x, y) {
-  const q = hash(x, y, 67);
-  if (q < 0.015) return 'newspaper';
-  if (q < 0.03) return 'ash2';
-  if (hash(Math.floor(x / 5), Math.floor(y / 4), 68) < 0.08 && q < 0.5) return 'asphalt'; // cracks
-  return pick(['asphaltLight', 'street', 'asphaltLight', 'binGrey'], hash(x, y, 69));
+
+/** A pale meadow (averages #BFD085), for the corners outside the source's curve and the name strip: dry grass in soft streaks, tufts, and a few tiny flowers. */
+export function meadow(X, Y) {
+  const q = hash(X, Y, 3601);
+  if (q < 0.012) return pick(['paper', 'meadowLilac', 'meadowGold'], hash(X, Y, 3602));
+  const streak = hash(Math.floor(X / 3), Y, 3603); // short horizontal strokes, like grass in the wind
+  const tuft = hash(X, Math.floor(Y / 2), 3604); // 2 px blades
+  if (tuft < 0.07) return 'meadowTuft';
+  if (tuft < 0.11) return 'meadowBlade';
+  return streak < 0.3 ? 'meadow2' : streak > 0.8 ? 'meadow3' : 'meadow';
 }
 
 const FLOWERS = ['heart', 'duck', 'chalkPink', 'paper', 'flowerBlue2', 'templeRedLight'];
@@ -66,7 +69,7 @@ export default {
     for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       const x = X0 + u, y = Y0 + v;
       const sd = sourceDist(x, y); // pixel corners, so the last row and column stay inside
-      if (sd > 0) { P(x, y, deadGround(x, y)); continue; } // outside the curve: the city
+      if (sd > 0) { P(x, y, meadow(x, y)); continue; } // outside the curve: meadow, like the name strip
       // A border of flowerbeds just inside the outline, except along the
       // south edge, which runs straight into the name lawn.
       if (sd > -3 && v < N - 3 && !(Math.abs(u - MID) < ENTRY || Math.abs(v - MID) < ENTRY)) {
